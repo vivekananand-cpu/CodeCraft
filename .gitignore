@@ -1,0 +1,10 @@
+# Firebase cache & logs
+.firebase/
+firebase-debug.log
+firebase-debug.*.log
+firestore-debug.log
+ui-debug.log
+
+# OS & editor files
+.DS_Store
+node_modules/

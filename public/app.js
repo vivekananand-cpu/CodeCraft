@@ -20,22 +20,43 @@
     localStorage.setItem("codecraft-theme", next);
   });
 
-  mobileMenuBtn?.addEventListener("click", () => {
+  function closeMobileNav() {
+    if (!mobileNav || mobileNav.hasAttribute("hidden")) return;
+    mobileNav.setAttribute("hidden", "");
+    mobileMenuBtn?.setAttribute("aria-expanded", "false");
+  }
+
+  mobileMenuBtn?.addEventListener("click", (e) => {
+    e.stopPropagation();
     const isHidden = mobileNav.hasAttribute("hidden");
     if (isHidden) {
       mobileNav.removeAttribute("hidden");
       mobileMenuBtn.setAttribute("aria-expanded", "true");
     } else {
-      mobileNav.setAttribute("hidden", "");
-      mobileMenuBtn.setAttribute("aria-expanded", "false");
+      closeMobileNav();
     }
   });
 
   mobileNav?.querySelectorAll("a").forEach((link) => {
-    link.addEventListener("click", () => {
-      mobileNav.setAttribute("hidden", "");
-      mobileMenuBtn.setAttribute("aria-expanded", "false");
-    });
+    link.addEventListener("click", closeMobileNav);
+  });
+
+  document.addEventListener("click", (e) => {
+    if (!mobileNav?.contains(e.target) && !mobileMenuBtn?.contains(e.target)) {
+      closeMobileNav();
+    }
+  });
+
+  document.addEventListener("keydown", (e) => {
+    if (e.key === "Escape") {
+      closeMobileNav();
+    }
+  });
+
+  window.addEventListener("resize", () => {
+    if (window.innerWidth > 720) {
+      closeMobileNav();
+    }
   });
 
   // ----------------------------------------------------------

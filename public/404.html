@@ -1,0 +1,65 @@
+<!DOCTYPE html>
+<html lang="en" data-theme="dark">
+<head>
+  <meta charset="UTF-8" />
+  <meta name="viewport" content="width=device-width, initial-scale=1.0" />
+  <title>Page Not Found — CodeCraft by Vivek</title>
+  <meta name="theme-color" content="#07090f" />
+  <link rel="icon" type="image/svg+xml" href="/favicon.svg" />
+  <link rel="icon" type="image/png" sizes="32x32" href="/favicon-32x32.png" />
+  <link rel="apple-touch-icon" sizes="180x180" href="/apple-touch-icon.png" />
+  <link rel="manifest" href="/site.webmanifest" />
+  <link rel="preconnect" href="https://fonts.googleapis.com" />
+  <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin />
+  <link href="https://fonts.googleapis.com/css2?family=Inter:wght@400;500;600&family=JetBrains+Mono:wght@500&family=Space+Grotesk:wght@600;700&display=swap" rel="stylesheet" />
+  <link rel="stylesheet" href="/styles.css" />
+  <style>
+    .not-found-wrap {
+      min-height: 100dvh;
+      display: grid;
+      place-items: center;
+      padding: 2rem 1rem;
+      text-align: center;
+    }
+    .not-found-card {
+      max-width: 480px;
+      padding: 2.5rem 2rem;
+      border-radius: var(--radius-xl);
+      background: var(--surface);
+      border: 1px solid var(--border-strong);
+      box-shadow: var(--shadow-lg);
+    }
+    .not-found-code {
+      font-family: var(--font-mono);
+      font-size: 0.85rem;
+      color: var(--emerald);
+      margin-bottom: 0.6rem;
+      display: block;
+    }
+    .not-found-card h1 {
+      font-size: 2rem;
+      margin-bottom: 0.75rem;
+    }
+    .not-found-card p {
+      color: var(--text-muted);
+      margin-bottom: 1.5rem;
+    }
+  </style>
+</head>
+<body>
+  <div class="bg-ambient" aria-hidden="true">
+    <div class="orb orb-1"></div>
+    <div class="orb orb-2"></div>
+    <div class="grid-overlay"></div>
+  </div>
+
+  <main class="not-found-wrap">
+    <div class="not-found-card">
+      <span class="not-found-code">404 // ROUTE_NOT_FOUND</span>
+      <h1>Looks like this page took a wrong turn.</h1>
+      <p>Head back to the CodeCraft homepage to explore C++, Python, JavaScript, React.js &amp; Node.js classes.</p>
+      <a href="/" class="btn btn-primary">Back to Home</a>
+    </div>
+  </main>
+</body>
+</html>
