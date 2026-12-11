@@ -260,16 +260,16 @@
         <div class="drawer-section-title">WEEK-BY-WEEK SYLLABUS</div>
         <div class="module-list">
           ${course.syllabus
-            .map(
-              (mod) => `
+        .map(
+          (mod) => `
             <div class="module-item">
               <span class="module-week">${escapeHtml(mod.week)}</span>
               <h4>${escapeHtml(mod.title)}</h4>
               <p>${escapeHtml(mod.topics)}</p>
             </div>
           `
-            )
-            .join("")}
+        )
+        .join("")}
         </div>
       </div>
 
@@ -294,8 +294,16 @@
   }
 
   function jumpToEnrollWithCourse(courseTitle) {
+    const demoForm = document.getElementById("demoForm");
+    const formSuccess = document.getElementById("formSuccess");
     const courseSelect = document.getElementById("courseSelect");
     const enrollSection = document.getElementById("enroll");
+
+    if (demoForm && formSuccess) {
+      formSuccess.setAttribute("hidden", "");
+      demoForm.removeAttribute("hidden");
+    }
+
     if (courseSelect) {
       const matchingOption = Array.from(courseSelect.options).find(
         (opt) => opt.value === courseTitle
@@ -428,13 +436,12 @@
       <p>${escapeHtml(rec.reason)}</p>
       <div class="path-chain">
         ${rec.path
-          .map(
-            (step, i) =>
-              `<span class="path-chip">${escapeHtml(step)}</span>${
-                i < rec.path.length - 1 ? '<span class="flow-arrow">→</span>' : ""
-              }`
-          )
-          .join("")}
+        .map(
+          (step, i) =>
+            `<span class="path-chip">${escapeHtml(step)}</span>${i < rec.path.length - 1 ? '<span class="flow-arrow">→</span>' : ""
+            }`
+        )
+        .join("")}
       </div>
       <div class="course-actions">
         <button type="button" class="btn btn-ghost btn-sm" data-view-syllabus="${rec.courseId}">
@@ -498,80 +505,6 @@
       }
     });
   }
-
-  // ----------------------------------------------------------
-  // 7. Demo Booking Form Handler
-  // ----------------------------------------------------------
-  const demoForm = document.getElementById("demoForm");
-  const formSuccess = document.getElementById("formSuccess");
-  const confirmName = document.getElementById("confirmName");
-  const confirmSummary = document.getElementById("confirmSummary");
-  const mailtoConfirmBtn = document.getElementById("mailtoConfirmBtn");
-  const copyBookingBtn = document.getElementById("copyBookingBtn");
-  const resetFormBtn = document.getElementById("resetFormBtn");
-
-  let lastBookingText = "";
-
-  demoForm?.addEventListener("submit", (e) => {
-    e.preventDefault();
-
-    const nameInput = document.getElementById("studentName");
-    const contactInput = document.getElementById("studentContact");
-    const courseSelect = document.getElementById("courseSelect");
-    const formatSelect = document.getElementById("formatSelect");
-    const goalInput = document.getElementById("studentGoal");
-
-    const name = nameInput.value.trim();
-    const contact = contactInput.value.trim();
-
-    nameInput.classList.toggle("input-error", !name);
-    contactInput.classList.toggle("input-error", !contact);
-
-    if (!name || !contact) {
-      (!name ? nameInput : contactInput).focus();
-      return;
-    }
-
-    const course = courseSelect.value;
-    const format = formatSelect.value;
-    const goal = goalInput.value.trim() || "Not specified";
-
-    lastBookingText = [
-      `Demo Class Request — ${SITE_CONFIG.brandName} ${SITE_CONFIG.brandTag}`,
-      `Name: ${name}`,
-      `Contact: ${contact}`,
-      `Course: ${course}`,
-      `Format: ${format}`,
-      `Goal/Level: ${goal}`,
-    ].join("\n");
-
-    confirmName.textContent = name;
-    confirmSummary.textContent = `You requested a free 30-min demo for "${course}" (${format}). We'll reach out via ${contact}.`;
-
-    const subject = encodeURIComponent(`Free Coding Demo Request — ${course} (${name})`);
-    const body = encodeURIComponent(lastBookingText);
-    mailtoConfirmBtn.href = `mailto:${SITE_CONFIG.contactEmail}?subject=${subject}&body=${body}`;
-
-    demoForm.setAttribute("hidden", "");
-    formSuccess.removeAttribute("hidden");
-  });
-
-  copyBookingBtn?.addEventListener("click", async () => {
-    try {
-      await navigator.clipboard.writeText(lastBookingText);
-      copyBookingBtn.textContent = "Copied ✓";
-      setTimeout(() => {
-        copyBookingBtn.textContent = "Copy Details";
-      }, 1600);
-    } catch {
-      copyBookingBtn.textContent = "Copy Details";
-    }
-  });
-
-  resetFormBtn?.addEventListener("click", () => {
-    formSuccess.setAttribute("hidden", "");
-    demoForm.removeAttribute("hidden");
-  });
 
   // Footer Year
   const yearSpan = document.getElementById("yearSpan");

@@ -512,15 +512,22 @@
           </div>
 
           <form class="enroll-form" id="demoForm" novalidate>
+            <div class="form-field">
+              <label for="studentName">Your Name</label>
+              <input type="text" id="studentName" name="studentName" placeholder="e.g., Ananya Sharma" autocomplete="name" required />
+              <span class="field-error" id="studentNameError" aria-live="polite"></span>
+            </div>
+
             <div class="form-row">
               <div class="form-field">
-                <label for="studentName">Your Name</label>
-                <input type="text" id="studentName" name="studentName" placeholder="e.g., Ananya Sharma" required />
+                <label for="studentEmail">Email</label>
+                <input type="email" id="studentEmail" name="studentEmail" placeholder="you@email.com" autocomplete="email" required />
+                <span class="field-error" id="studentEmailError" aria-live="polite"></span>
               </div>
               <div class="form-field">
-                <label for="studentContact">Email or WhatsApp</label>
-                <input type="text" id="studentContact" name="studentContact" placeholder="you@email.com or +91..."
-                  required />
+                <label for="studentPhone">Phone Number</label>
+                <input type="tel" id="studentPhone" name="studentPhone" placeholder="+91 98765 43210" autocomplete="tel" required />
+                <span class="field-error" id="studentPhoneError" aria-live="polite"></span>
               </div>
             </div>
 
@@ -553,21 +560,22 @@
                 placeholder="e.g., First-year CS student wanting to master C++ DSA, or beginner looking to build React + Node apps..."></textarea>
             </div>
 
-            <button type="submit" class="btn btn-primary btn-lg btn-block">
+            <div class="form-alert error" id="formErrorBanner" role="alert" hidden></div>
+
+            <button type="submit" class="btn btn-primary btn-lg btn-block" id="submitDemoBtn">
               Request Free Demo Class
             </button>
-            <p class="form-note">Instant confirmation preview — you can also email or copy your booking details in one
-              click.</p>
+            <p class="form-note">Instant confirmation — we’ll reach out via email or phone to schedule your slot.</p>
           </form>
 
-          <div class="form-success" id="formSuccess" hidden>
-            <div class="success-badge">✓ Demo Request Ready!</div>
-            <h3>Awesome, <span id="confirmName">there</span> — let’s get you coding!</h3>
+          <div class="form-success" id="formSuccess" role="status" aria-live="polite" hidden>
+            <div class="success-badge">✓ Registration Confirmed!</div>
+            <h3>Awesome, <span id="confirmName">there</span> — your demo is booked!</h3>
             <p id="confirmSummary"></p>
+            <div class="confirm-meta" id="confirmMeta" hidden></div>
             <div class="success-actions">
-              <a id="mailtoConfirmBtn" href="#" class="btn btn-primary">Send via Email App</a>
-              <button type="button" class="btn btn-ghost" id="copyBookingBtn">Copy Details</button>
-              <button type="button" class="btn btn-ghost" id="resetFormBtn">Edit Request</button>
+              <button type="button" class="btn btn-primary" id="resetFormBtn">Book Another Demo</button>
+              <a href="#courses" class="btn btn-ghost">Explore Courses</a>
             </div>
           </div>
         </div>
@@ -658,8 +666,11 @@
     </div>
   </aside>
 
+  <div class="toast-alert" id="toastAlert" role="status" aria-live="polite" hidden></div>
+
   <script src="courses.js"></script>
   <script src="app.js"></script>
+  <script type="module" src="script.js"></script>
 </body>
 
 </html>
