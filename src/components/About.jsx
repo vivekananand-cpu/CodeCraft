@@ -1,4 +1,26 @@
-const TAGS = ["DSA", "Python", "JavaScript", "React.js", "Node.js"];
+const MENTORS = [
+  {
+    name: "Vivek Thorat",
+    role: "Software Engineer & Coding Mentor",
+    photo: "/vivek.jpeg",
+    tags: ["DSA", "Python", "JavaScript", "React.js", "Node.js"],
+  },
+  {
+    name: "Atharva Shinde",
+    role: "Coding Mentor",
+    photo: "/atharva.jpeg",
+    tags: ["Java", "SQL", "Hibernate", "HTML", "CSS"],
+  },
+];
+
+function initials(name) {
+  return name
+    .split(" ")
+    .map((w) => w[0])
+    .join("")
+    .slice(0, 2)
+    .toUpperCase();
+}
 
 const FACTS = [
   { k: "Format", v: "Live Interactive (1-on-1 & Micro-Batches)" },
@@ -30,20 +52,32 @@ export default function About() {
     <section className="section" id="about">
       <div className="container about-grid">
         <div className="mentor-card-wrap">
-          <div className="mentor-card">
-            <img src="/vivek.jpeg" alt="Vivek" className="mentor-photo" />
+          {MENTORS.map((m) => (
+            <div className="mentor-card mentor-card--compact" key={m.name}>
+              {m.photo ? (
+                <img src={m.photo} alt={m.name} className="mentor-photo" />
+              ) : (
+                <div className="mentor-photo mentor-photo--monogram" aria-hidden="true">
+                  {initials(m.name)}
+                </div>
+              )}
 
-            <div className="mentor-card-body">
-              <h3>Vivek Thorat</h3>
-              <p className="mentor-role">Software Engineer &amp; Coding Mentor</p>
+              <div className="mentor-card-body">
+                <h3>{m.name}</h3>
+                <p className="mentor-role">{m.role}</p>
 
-              <div className="mentor-tags">
-                {TAGS.map((tag) => (
-                  <span key={tag}>{tag}</span>
-                ))}
+                <div className="mentor-tags">
+                  {m.tags.map((tag) => (
+                    <span key={tag}>{tag}</span>
+                  ))}
+                </div>
               </div>
+            </div>
+          ))}
 
-              <ul className="mentor-facts">
+          <div className="mentor-card">
+            <div className="mentor-card-body">
+              <ul className="mentor-facts mentor-facts--standalone">
                 {FACTS.map((f) => (
                   <li key={f.k}>
                     <span className="fact-k">{f.k}</span>
@@ -56,19 +90,20 @@ export default function About() {
         </div>
 
         <div className="about-copy">
-          <span className="eyebrow">ABOUT YOUR MENTOR</span>
-          <h2>Hi, I’m Vivek — I Teach You How Real Engineers Think.</h2>
+          <span className="eyebrow">MEET YOUR MENTORS</span>
+          <h2>Learn From Mentors Who Teach You How Real Engineers Think.</h2>
           <p className="about-lead">
             Most students don’t struggle with coding because it’s too hard — they struggle because tutorials skip the{" "}
             <em>“why”</em> and jump straight into memorizing syntax.
           </p>
           <p className="about-body">
-            I started these classes to give students the mentorship I wished I had when learning to code: clear mental
-            models, patient live explanations, and real hands-on building from day one. Whether you’re a school/college
-            student preparing for placements with <strong>DSA</strong>, starting fresh with{" "}
-            <strong>Python</strong>, or building modern web apps with{" "}
-            <strong>JavaScript, React.js &amp; Node.js</strong>, we write every line together and debug errors in real
-            time so nothing feels like magic.
+            We started these classes to give students the mentorship we wished we had when learning to code: clear
+            mental models, patient live explanations, and real hands-on building from day one. Whether you’re a
+            school/college student preparing for placements with <strong>DSA</strong>, starting fresh with{" "}
+            <strong>Python</strong>, building modern web apps with{" "}
+            <strong>JavaScript, React.js &amp; Node.js</strong>, or learning backend development with{" "}
+            <strong>Java, SQL &amp; Hibernate</strong>, we write every line together and debug errors in real time so
+            nothing feels like magic.
           </p>
 
           <div className="pillars-grid">

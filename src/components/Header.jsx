@@ -4,7 +4,7 @@ import { BrandMark, BrandText } from "./BrandMark";
 const NAV_LINKS = [
   { href: "#courses", label: "Courses" },
   { href: "#track-finder", label: "Find Your Track" },
-  { href: "#about", label: "About Vivek" },
+  { href: "#about", label: "Mentors" },
   { href: "#how-it-works", label: "How It Works" },
   { href: "#faq", label: "FAQ" },
 ];

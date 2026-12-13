@@ -10,7 +10,7 @@ const COURSE_LINKS = [
 
 const EXPLORE_LINKS = [
   { href: "#track-finder", label: "Track Finder" },
-  { href: "#about", label: "About Vivek" },
+  { href: "#about", label: "Mentors" },
   { href: "#how-it-works", label: "How Classes Work" },
   { href: "#enroll", label: "Book Free Demo" },
 ];
