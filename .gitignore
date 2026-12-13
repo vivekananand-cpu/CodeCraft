@@ -8,3 +8,6 @@ ui-debug.log
 # OS & editor files
 .DS_Store
 node_modules/
+
+# Build output
+dist/

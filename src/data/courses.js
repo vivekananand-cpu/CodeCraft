@@ -3,7 +3,7 @@
  * Edit instructor info, course syllabi, playground snippets, and FAQs here.
  */
 
-const SITE_CONFIG = {
+export const SITE_CONFIG = {
   brandName: "CodeCraft",
   brandTag: "by Vivek",
   instructorName: "Vivek",
@@ -12,32 +12,25 @@ const SITE_CONFIG = {
   location: "Online Live Worldwide (IST / Flexible Global Slots)",
 };
 
-const PLAYGROUND_SNIPPETS = {
-  cpp: {
-    id: "cpp",
-    label: "C++",
-    filename: "two_sum_fast.cpp",
-    badge: "C++20 • STL",
-    code: `#include <iostream>
-#include <unordered_map>
-#include <vector>
+export const PLAYGROUND_SNIPPETS = {
+  dsa: {
+    id: "dsa",
+    label: "DSA",
+    filename: "two_sum_dsa.py",
+    badge: "DSA • O(n) Hash Map",
+    code: `def find_pair(nums: list[int], target: int) -> list[int]:
+    seen: dict[int, int] = {}
+    for i, num in enumerate(nums):
+        need = target - num
+        if need in seen:
+            return [seen[need], i]
+        seen[num] = i
+    return [-1, -1]
 
-std::pair<int, int> findPair(const std::vector<int>& nums, int target) {
-    std::unordered_map<int, int> seen;
-    for (int i = 0; i < (int)nums.size(); ++i) {
-        int need = target - nums[i];
-        if (seen.count(need)) return {seen[need], i};
-        seen[nums[i]] = i;
-    }
-    return {-1, -1};
-}
-
-int main() {
-    auto [a, b] = findPair({2, 7, 11, 15}, 9);
-    std::cout << "Pair indices: [" << a << ", " << b << "]\\n";
-}`,
+result = find_pair([2, 7, 11, 15], 9)
+print(f"Pair indices: {result}")`,
     output: [
-      "$ g++ -std=c++20 -O2 two_sum_fast.cpp -o app && ./app",
+      "$ python3 two_sum_dsa.py",
       "Pair indices: [0, 1]",
       "✓ Complexity: O(n) time | O(n) space — Ready for interviews!",
     ],
@@ -131,7 +124,7 @@ app.use(express.json());
 app.get("/api/classes", (req, res) => {
   res.json({
     live: true,
-    tracks: ["C++", "Python", "JS", "React", "Node.js"],
+    tracks: ["DSA", "Python", "JS", "React", "Node.js"],
     nextDemo: "This Saturday • 6:00 PM"
   });
 });
@@ -141,57 +134,57 @@ app.listen(3000, () => console.log("API live on :3000"));`,
       "$ node server.mjs",
       "API live on :3000",
       "GET /api/classes 200 OK (1.8ms)",
-      '{"live":true,"tracks":["C++","Python","JS","React","Node.js"]}',
+      '{"live":true,"tracks":["DSA","Python","JS","React","Node.js"]}',
     ],
   },
 };
 
-const COURSES = [
+export const COURSES = [
   {
-    id: "cpp",
-    title: "C++ & DSA Mastery",
-    tagline: "Think like a systems engineer & ace coding interviews.",
+    id: "dsa",
+    title: "DSA Mastery",
+    tagline: "Think algorithmically, build rock-solid logic & ace coding interviews.",
     category: "foundations",
     level: "Beginner → Advanced",
     duration: "10 Weeks",
     schedule: "3 Live Classes / Week",
-    projectsCount: "4 Projects + 120+ Problems",
+    projectsCount: "4 Mini-Engines + 120+ Problems",
     accent: "#3b82f6",
     accentSoft: "rgba(59, 130, 246, 0.14)",
-    iconLabel: "C++",
+    iconLabel: "DSA",
     summary:
-      "Master memory, pointers, STL, Object-Oriented Design, and Data Structures & Algorithms from scratch so every problem feels solvable.",
+      "Master Data Structures & Algorithms from scratch — complexity analysis, hashing, recursion, trees, graphs, and dynamic programming so every interview problem feels solvable.",
     highlights: [
-      "Pointers, references & memory model demystified",
-      "Modern C++17/20 & STL containers/algorithms",
+      "Big-O time/space complexity & problem-solving patterns",
+      "Arrays, Hash Maps, Two Pointers & Sliding Window",
       "Trees, Graphs, Recursion & Dynamic Programming",
-      "Live dry-runs & LeetCode pattern mastery",
+      "Live dry-runs & LeetCode interview pattern mastery",
     ],
     projects: [
-      "In-Memory Mini Key-Value Store (CLI)",
-      "Custom Vector & Smart Pointer Implementation",
+      "In-Memory LRU Cache & Key-Value Engine",
+      "Autocomplete Prefix Tree (Trie) Search",
       "Shortest-Path Route Finder using Dijkstra",
     ],
     syllabus: [
       {
         week: "Weeks 1–2",
-        title: "Core Syntax, Memory & Functions",
-        topics: "Variables, loops, references, pointers, stack vs heap, debugging.",
+        title: "Complexity, Arrays & Hashing",
+        topics: "Big-O analysis, arrays, hash maps, sets, two pointers & sliding window patterns.",
       },
       {
         week: "Weeks 3–4",
-        title: "OOP & Modern C++ STL",
-        topics: "Classes, RAII, templates, vectors, maps, sets, custom comparators.",
+        title: "Recursion, Linked Lists, Stacks & Queues",
+        topics: "Call stack tracing, recursion & backtracking, monotonic stacks, queues & deques.",
       },
       {
         week: "Weeks 5–7",
-        title: "Recursion, Trees & Linear DSA",
-        topics: "Time/space complexity, linked lists, stacks, queues, binary trees & BSTs.",
+        title: "Trees, Heaps & Binary Search",
+        topics: "Binary search on answers, binary trees, BSTs, tries, priority queues & heaps.",
       },
       {
         week: "Weeks 8–10",
-        title: "Graphs, DP & Interview Sprints",
-        topics: "BFS/DFS, topological sort, memoization, tabulation, mock interviews.",
+        title: "Graphs, Dynamic Programming & Mock Sprints",
+        topics: "BFS/DFS, topological sort, shortest paths, memoization, tabulation & live mocks.",
       },
     ],
   },
@@ -389,10 +382,10 @@ const COURSES = [
   },
 ];
 
-const FAQS = [
+export const FAQS = [
   {
     q: "I have zero coding experience. Which course should I start with?",
-    a: "Start with Python Zero-to-Builder if you want the gentlest, fastest start into programming and automation, or C++ & DSA Mastery if you are in school/college and want rock-solid problem-solving fundamentals. Both begin from line zero!",
+    a: "Start with Python Zero-to-Builder if you want the gentlest, fastest start into programming and automation, or DSA Mastery if you know basic syntax and want rock-solid problem-solving & interview skills!",
   },
   {
     q: "Are these pre-recorded videos or live classes?",

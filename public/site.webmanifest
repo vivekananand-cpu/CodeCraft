@@ -1,7 +1,7 @@
 {
   "name": "CodeCraft by Vivek",
   "short_name": "CodeCraft",
-  "description": "Live online coding classes in C++, Python, JavaScript, React.js, and Node.js.",
+  "description": "Live online coding classes in DSA, Python, JavaScript, React.js, and Node.js.",
   "start_url": "/",
   "display": "standalone",
   "background_color": "#07090f",
