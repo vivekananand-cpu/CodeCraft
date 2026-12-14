@@ -15,6 +15,7 @@ import Faq from "./components/Faq";
 import Footer from "./components/Footer";
 import SyllabusDrawer from "./components/SyllabusDrawer";
 import Toast from "./components/Toast";
+import WhatsAppButton from "./components/WhatsAppButton";
 import NotFound from "./components/NotFound";
 
 const FALLBACK_DELAY_MS = 8000;
@@ -119,6 +120,7 @@ function HomePage() {
       <Footer onOpenCourse={openSyllabus} />
 
       <SyllabusDrawer course={drawerCourse} onClose={closeSyllabus} onEnroll={jumpToEnroll} />
+      <WhatsAppButton />
       <Toast {...toast} />
     </>
   );

@@ -9,6 +9,8 @@ export const SITE_CONFIG = {
   instructorName: "Vivek",
   instructorRole: "Software Engineer & Coding Mentor",
   contactEmail: "hello@codecraftclasses.dev",
+  // Digits only, with country code (used for wa.me links).
+  whatsappNumber: "918788637472",
   location: "Online Live Worldwide (IST / Flexible Global Slots)",
 };
 
