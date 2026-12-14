@@ -58,7 +58,16 @@ export default function Header() {
   return (
     <header className="site-header" id="top">
       <div className="container header-inner">
-        <a href="#top" className="brand" aria-label="CodeCraft by Vivek Home">
+        <a
+          href="#top"
+          className="brand"
+          aria-label="CodeCraft by Vivek Home"
+          onClick={(e) => {
+            e.preventDefault();
+            window.scrollTo({ top: 0, behavior: "smooth" });
+            history.replaceState(null, "", window.location.pathname + window.location.search);
+          }}
+        >
           <BrandMark />
           <BrandText />
         </a>

@@ -15,12 +15,18 @@ const EXPLORE_LINKS = [
   { href: "#enroll", label: "Book Free Demo" },
 ];
 
+function scrollToTop(e) {
+  e.preventDefault();
+  window.scrollTo({ top: 0, behavior: "smooth" });
+  history.replaceState(null, "", window.location.pathname + window.location.search);
+}
+
 export default function Footer({ onOpenCourse }) {
   return (
     <footer className="site-footer">
       <div className="container footer-inner">
         <div className="footer-brand">
-          <a href="#top" className="brand">
+          <a href="#top" className="brand" onClick={scrollToTop}>
             <FooterBrandMark />
             <BrandText />
           </a>
@@ -48,7 +54,7 @@ export default function Footer({ onOpenCourse }) {
       </div>
       <div className="container footer-bottom">
         <span>© {new Date().getFullYear()} CodeCraft by Vivek. Built with care for future engineers.</span>
-        <a href="#top" className="back-top">Back to top ↑</a>
+        <a href="#top" className="back-top" onClick={scrollToTop}>Back to top ↑</a>
       </div>
     </footer>
   );
