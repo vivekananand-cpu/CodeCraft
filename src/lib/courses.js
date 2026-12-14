@@ -1,5 +1,4 @@
 export const EXTRA_COURSE_OPTIONS = [
-  "Full-Stack Track (JS + React + Node)",
   "Not sure yet — help me choose!",
 ];
 
@@ -40,12 +39,12 @@ export function computeRecommendation({ experience, goal }) {
     return {
       tag: "RECOMMENDED STARTING TRACK",
       courseId: "dsa",
-      courseTitle: "DSA Mastery",
+      courseTitle: "Interview-Ready DSA",
       reason:
         experience === "beginner"
-          ? "Build crystal-clear foundations in algorithmic thinking, data structures, and problem-solving — ideal for college exams and coding interviews."
-          : "Since you already know basic syntax, jump straight into hashing, recursion, trees, graphs, dynamic programming, and interview patterns.",
-      path: ["Arrays & Hashing", "Trees & Graphs", "DP & Interview Patterns"],
+          ? "Start from the basics and learn the most-asked interview patterns step by step — ideal for placements and coding interviews."
+          : "Since you already know basic syntax, jump straight into the most-asked interview patterns and timed mock rounds.",
+      path: ["Problem-Solving Basics", "Most-Asked Patterns", "Mock Interviews"],
     };
   }
 
@@ -60,45 +59,28 @@ export function computeRecommendation({ experience, goal }) {
     };
   }
 
-  if (goal === "backend") {
-    if (experience === "js-ready") {
-      return {
-        tag: "DIRECT BACKEND TRACK",
-        courseId: "nodejs",
-        courseTitle: "Node.js Backend Engineering",
-        reason:
-          "With JavaScript fundamentals already in place, you’re ready to build REST APIs, JWT authentication, databases, and WebSocket servers in Node.js.",
-        path: ["Node.js Runtime", "Express & Databases", "Auth & WebSockets"],
-      };
-    }
+  if (goal === "java") {
     return {
-      tag: "BACKEND FOUNDATIONS PATH",
-      courseId: "javascript",
-      courseTitle: "Modern JavaScript Deep Dive",
+      tag: "ENTERPRISE BACKEND TRACK",
+      courseId: "java",
+      courseTitle: "Java Backend with Hibernate",
       reason:
-        "Master async JavaScript, closures, and APIs first — then transition smoothly into Node.js Backend Engineering (or start with Python FastAPI).",
-      path: ["Modern JavaScript", "Node.js & Express", "PostgreSQL & Auth"],
+        experience === "beginner"
+          ? "Start with Core Java and OOP from scratch, then learn to connect your code to real databases with SQL, JDBC and Hibernate."
+          : "Use your basics to master OOP, collections and Java 8, then build database-backed applications with Hibernate ORM.",
+      path: ["Core Java & OOP", "SQL & JDBC", "Hibernate ORM"],
     };
   }
 
   // Default: goal === "web"
-  if (experience === "js-ready") {
-    return {
-      tag: "NEXT-STEP FRONTEND TRACK",
-      courseId: "react",
-      courseTitle: "React.js UI Studio",
-      reason:
-        "Since you already know JavaScript basics, level up into modern component architecture, hooks, routing, and real SaaS dashboards with React.js.",
-      path: ["React.js Studio", "Node.js Backend", "Full-Stack Deployment"],
-    };
-  }
-
   return {
-    tag: "WEB DEVELOPMENT LAUNCHPAD",
-    courseId: "javascript",
-    courseTitle: "Modern JavaScript Deep Dive",
+    tag: experience === "js-ready" ? "FAST-TRACK FULL-STACK" : "WEB DEVELOPMENT LAUNCHPAD",
+    courseId: "fullstack",
+    courseTitle: "Full-Stack Web Development",
     reason:
-      "Every great React & Node developer starts with deep JavaScript mastery. Build interactive browser apps first, then unlock React.js and Node.js.",
-    path: ["Modern JavaScript", "React.js Studio", "Node.js Backend"],
+      experience === "js-ready"
+        ? "You already know JavaScript, so you'll move quickly through the basics and spend most of your time on React.js, Node.js APIs and deployment."
+        : "One connected path: learn modern JavaScript, build interfaces with React.js, then power them with Node.js & Express — and deploy it all live.",
+    path: ["JavaScript", "React.js", "Node.js & Deploy"],
   };
 }

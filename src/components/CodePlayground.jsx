@@ -8,6 +8,7 @@ const TABS = [
   { lang: "javascript", label: "JS" },
   { lang: "react", label: "React" },
   { lang: "nodejs", label: "Node.js" },
+  { lang: "java", label: "Java" },
 ];
 
 const LINE_DELAY_MS = 180;

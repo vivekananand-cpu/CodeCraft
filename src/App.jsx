@@ -9,6 +9,7 @@ import Courses from "./components/Courses";
 import TrackFinder from "./components/TrackFinder";
 import About from "./components/About";
 import HowItWorks from "./components/HowItWorks";
+import ResumeGuide from "./components/ResumeGuide";
 import EnrollSection from "./components/EnrollSection";
 import Faq from "./components/Faq";
 import Footer from "./components/Footer";
@@ -106,6 +107,7 @@ function HomePage() {
         <TrackFinder onViewSyllabus={openSyllabus} onEnroll={jumpToEnroll} />
         <About />
         <HowItWorks />
+        <ResumeGuide />
         <EnrollSection
           courseOptions={courseOptions}
           enrollRequest={enrollRequest}

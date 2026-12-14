@@ -6,7 +6,7 @@ function escapeHtml(str) {
 // All text is escaped, so the result is safe for dangerouslySetInnerHTML.
 export function highlightCode(raw) {
   const tokenPattern =
-    /(\/\/[^\n]*|#include\s*<[^>]+>|#[^\n]*|"(?:\\.|[^"\\])*"|`(?:\\.|[^`\\])*`|'(?:\\.|[^'\\])*'|\b(?:const|let|var|function|async|await|return|import|from|export|default|class|def|for|if|else|auto|int|void|std|true|false)\b|\b\d+(?:\.\d+)?\b)/g;
+    /(\/\/[^\n]*|#include\s*<[^>]+>|#[^\n]*|"(?:\\.|[^"\\])*"|`(?:\\.|[^`\\])*`|'(?:\\.|[^'\\])*'|\b(?:const|let|var|function|async|await|return|import|from|export|default|class|def|for|if|else|auto|int|void|std|true|false|public|private|static|new|this|null|String|Long)\b|\b\d+(?:\.\d+)?\b)/g;
 
   let result = "";
   let lastIndex = 0;

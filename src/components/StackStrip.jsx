@@ -1,9 +1,8 @@
 const STACK = [
-  { id: "dsa", color: "#3b82f6", label: "DSA Mastery" },
+  { id: "dsa", color: "#3b82f6", label: "Interview-Ready DSA" },
   { id: "python", color: "#f59e0b", label: "Python 3" },
-  { id: "javascript", color: "#eab308", label: "JavaScript ES6+" },
-  { id: "react", color: "#06b6d4", label: "React.js" },
-  { id: "nodejs", color: "#10b981", label: "Node.js & Express" },
+  { id: "fullstack", color: "#06b6d4", label: "Full-Stack Web (JS · React · Node)" },
+  { id: "java", color: "#ef4444", label: "Java & Hibernate" },
 ];
 
 export default function StackStrip({ onOpenCourse }) {

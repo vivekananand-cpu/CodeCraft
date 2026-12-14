@@ -16,8 +16,8 @@ export default function Hero() {
           </h1>
 
           <p className="hero-subtitle">
-            Master <strong>DSA</strong>, <strong>Python</strong>, <strong>JavaScript</strong>,{" "}
-            <strong>React.js</strong>, and <strong>Node.js</strong> through live interactive sessions, real-world
+            Master <strong>DSA</strong>, <strong>Python</strong>, <strong>Full-Stack Web Development</strong>,
+            and <strong>Java with Hibernate</strong> through live interactive sessions, real-world
             projects, and line-by-line mentor feedback — never boring slide decks.
           </p>
 
@@ -29,13 +29,13 @@ export default function Hero() {
                 <path d="M5 12h14M13 5l7 7-7 7" />
               </svg>
             </a>
-            <a href="#courses" className="btn btn-ghost btn-lg">Explore All 5 Courses</a>
+            <a href="#courses" className="btn btn-ghost btn-lg">Explore All 4 Courses</a>
           </div>
 
           <div className="hero-metrics">
             <div className="metric-item">
-              <strong>5 Core Tracks</strong>
-              <span>DSA · Python · JS · React · Node</span>
+              <strong>4 Core Tracks</strong>
+              <span>DSA · Python · Full-Stack · Java</span>
             </div>
             <div className="metric-divider" aria-hidden="true"></div>
             <div className="metric-item">

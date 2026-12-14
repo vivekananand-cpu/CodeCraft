@@ -2,8 +2,8 @@ import { useState } from "react";
 
 const FILTERS = [
   { value: "foundations", label: "Foundations (DSA / Python)" },
-  { value: "frontend", label: "Frontend (JS / React)" },
-  { value: "backend", label: "Backend (Node.js)" },
+  { value: "web", label: "Full-Stack Web" },
+  { value: "java", label: "Java Backend" },
 ];
 
 function CourseCard({ course, onViewSyllabus, onEnroll }) {
@@ -34,6 +34,10 @@ function CourseCard({ course, onViewSyllabus, onEnroll }) {
         <span>{course.projectsCount}</span>
       </div>
 
+      <a href="#resume" className="course-addon">
+        <span aria-hidden="true">+</span> Free resume building add-on
+      </a>
+
       <div className="course-actions">
         <button type="button" className="btn btn-ghost btn-sm" onClick={() => onViewSyllabus(course.id)}>
           View Syllabus
@@ -52,7 +56,7 @@ export default function Courses({ courses, onViewSyllabus, onEnroll }) {
   const filtered =
     courses && (filter === "all" ? courses : courses.filter((c) => c.category === filter));
 
-  const pills = [{ value: "all", label: `All Tracks (${courses?.length ?? 5})` }, ...FILTERS];
+  const pills = [{ value: "all", label: `All Tracks (${courses?.length ?? 4})` }, ...FILTERS];
 
   return (
     <section className="section" id="courses">
@@ -60,9 +64,9 @@ export default function Courses({ courses, onViewSyllabus, onEnroll }) {
         <div className="section-head">
           <div>
             <span className="eyebrow">STRUCTURED CURRICULUM</span>
-            <h2>Five Focused Courses. Zero Fluff.</h2>
+            <h2>Four Focused Courses. Zero Fluff.</h2>
             <p className="section-desc">
-              Whether you’re writing your first loop or shipping full-stack React &amp; Node.js apps, every course is
+              Whether you’re writing your first loop or shipping full-stack web apps and Java backends, every course is
               built around live problem-solving and real projects.
             </p>
           </div>

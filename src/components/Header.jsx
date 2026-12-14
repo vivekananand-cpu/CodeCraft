@@ -6,6 +6,7 @@ const NAV_LINKS = [
   { href: "#track-finder", label: "Find Your Track" },
   { href: "#about", label: "Mentors" },
   { href: "#how-it-works", label: "How It Works" },
+  { href: "#resume", label: "Resume" },
   { href: "#faq", label: "FAQ" },
 ];
 
@@ -40,7 +41,7 @@ export default function Header() {
       if (!mobileNavRef.current?.contains(e.target) && !menuBtnRef.current?.contains(e.target)) close();
     };
     const onKey = (e) => e.key === "Escape" && close();
-    const onResize = () => window.innerWidth > 720 && close();
+    const onResize = () => window.innerWidth > 960 && close();
 
     document.addEventListener("click", onClick);
     document.addEventListener("keydown", onKey);

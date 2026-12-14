@@ -124,7 +124,7 @@ app.use(express.json());
 app.get("/api/classes", (req, res) => {
   res.json({
     live: true,
-    tracks: ["DSA", "Python", "JS", "React", "Node.js"],
+    tracks: ["DSA", "Python", "Full-Stack", "Java"],
     nextDemo: "This Saturday • 6:00 PM"
   });
 });
@@ -134,7 +134,35 @@ app.listen(3000, () => console.log("API live on :3000"));`,
       "$ node server.mjs",
       "API live on :3000",
       "GET /api/classes 200 OK (1.8ms)",
-      '{"live":true,"tracks":["DSA","Python","JS","React","Node.js"]}',
+      '{"live":true,"tracks":["DSA","Python","Full-Stack","Java"]}',
+    ],
+  },
+  java: {
+    id: "java",
+    label: "Java",
+    filename: "Student.java",
+    badge: "Java 21 + Hibernate",
+    code: `@Entity
+@Table(name = "students")
+public class Student {
+    @Id
+    @GeneratedValue
+    private Long id;
+    private String name;
+    private String course;
+
+    public Student(String name, String course) {
+        this.name = name;
+        this.course = course;
+    }
+}
+
+// session.persist(new Student("Aarav", "Java + Hibernate"));`,
+    output: [
+      "$ mvn exec:java",
+      "Hibernate: insert into students (course, name, id) values (?, ?, ?)",
+      "Saved Student{id=1, name='Aarav'}",
+      "✓ Object mapped to SQL table — no manual queries needed!",
     ],
   },
 };
@@ -142,49 +170,49 @@ app.listen(3000, () => console.log("API live on :3000"));`,
 export const COURSES = [
   {
     id: "dsa",
-    title: "DSA Mastery",
-    tagline: "Think algorithmically, build rock-solid logic & ace coding interviews.",
+    title: "Interview-Ready DSA",
+    tagline: "Crack coding interviews by mastering the most-asked problem patterns.",
     category: "foundations",
-    level: "Beginner → Advanced",
+    level: "Beginner → Interview Ready",
     duration: "10 Weeks",
     schedule: "3 Live Classes / Week",
-    projectsCount: "4 Mini-Engines + 120+ Problems",
+    projectsCount: "120+ Most-Asked Problems + Mock Interviews",
     accent: "#3b82f6",
     accentSoft: "rgba(59, 130, 246, 0.14)",
     iconLabel: "DSA",
     summary:
-      "Master Data Structures & Algorithms from scratch — complexity analysis, hashing, recursion, trees, graphs, and dynamic programming so every interview problem feels solvable.",
+      "Get interview ready, step by step. Instead of memorising hundreds of problems, learn the handful of patterns that top companies ask again and again — so you can recognise any new question and solve it with confidence.",
     highlights: [
-      "Big-O time/space complexity & problem-solving patterns",
-      "Arrays, Hash Maps, Two Pointers & Sliding Window",
-      "Trees, Graphs, Recursion & Dynamic Programming",
-      "Live dry-runs & LeetCode interview pattern mastery",
+      "Most-asked interview patterns, explained simply",
+      "Two Pointers, Sliding Window, Hashing & Binary Search",
+      "Spot the pattern → write the solution in minutes",
+      "Live mock interviews with honest, actionable feedback",
     ],
     projects: [
-      "In-Memory LRU Cache & Key-Value Engine",
-      "Autocomplete Prefix Tree (Trie) Search",
-      "Shortest-Path Route Finder using Dijkstra",
+      "Personal Pattern Cheat-Sheet you build as you learn",
+      "Top 120 Most-Asked Interview Questions — solved & explained",
+      "Timed Mock Interview Rounds with feedback reports",
     ],
     syllabus: [
       {
         week: "Weeks 1–2",
-        title: "Complexity, Arrays & Hashing",
-        topics: "Big-O analysis, arrays, hash maps, sets, two pointers & sliding window patterns.",
+        title: "Problem-Solving Basics",
+        topics: "How to read a question, think out loud, dry-run your code & judge how fast your solution is.",
       },
       {
         week: "Weeks 3–4",
-        title: "Recursion, Linked Lists, Stacks & Queues",
-        topics: "Call stack tracing, recursion & backtracking, monotonic stacks, queues & deques.",
+        title: "Most-Asked Array & String Patterns",
+        topics: "Two pointers, sliding window, prefix sums & frequency counting with hash maps.",
       },
       {
         week: "Weeks 5–7",
-        title: "Trees, Heaps & Binary Search",
-        topics: "Binary search on answers, binary trees, BSTs, tries, priority queues & heaps.",
+        title: "Searching, Sorting & Smart Tricks",
+        topics: "Binary search patterns, sorting-based tricks, stacks for matching problems & simple recursion.",
       },
       {
         week: "Weeks 8–10",
-        title: "Graphs, Dynamic Programming & Mock Sprints",
-        topics: "BFS/DFS, topological sort, shortest paths, memoization, tabulation & live mocks.",
+        title: "Interview Sprint & Mock Rounds",
+        topics: "Mixed-pattern practice, company-style question sets, timed mocks & interview communication tips.",
       },
     ],
   },
@@ -237,146 +265,99 @@ export const COURSES = [
     ],
   },
   {
-    id: "javascript",
-    title: "Modern JavaScript Deep Dive",
-    tagline: "Understand the engine, async code & interactive web apps.",
-    category: "frontend",
-    level: "Beginner → Intermediate",
-    duration: "8 Weeks",
+    id: "fullstack",
+    title: "Full-Stack Web Development",
+    tagline: "JavaScript, React.js & Node.js — build and deploy complete web apps end to end.",
+    category: "web",
+    level: "Beginner → Job Ready",
+    duration: "16 Weeks",
     schedule: "3 Live Classes / Week",
-    projectsCount: "5 Browser Projects",
-    accent: "#eab308",
-    accentSoft: "rgba(234, 179, 8, 0.14)",
-    iconLabel: "JS",
-    summary:
-      "Stop guessing how JavaScript works. Learn closures, the event loop, DOM manipulation, fetch APIs, and clean ES6+ architecture.",
-    highlights: [
-      "Deep mental model of scope, closures & `this`",
-      "Event loop, Promises & async/await mastery",
-      "DOM events, delegation, localStorage & state",
-      "Real API integrations & clean modular code",
-    ],
-    projects: [
-      "Interactive Kanban Productivity Board",
-      "Live Weather & Air-Quality Explorer",
-      "Typing Speed & Code Quiz Arena",
-    ],
-    syllabus: [
-      {
-        week: "Weeks 1–2",
-        title: "ES6+ Core & Functional JS",
-        topics: "Types, closures, higher-order functions, destructuring, array pipelines.",
-      },
-      {
-        week: "Weeks 3–4",
-        title: "DOM & Browser Engineering",
-        topics: "DOM tree, event bubbling/delegation, forms, animations, state persistence.",
-      },
-      {
-        week: "Weeks 5–6",
-        title: "Async JavaScript & Internals",
-        topics: "Call stack, microtask queue, Promises, async/await, Fetch & error states.",
-      },
-      {
-        week: "Weeks 7–8",
-        title: "Architecture & Capstone Build",
-        topics: "ES Modules, debouncing/throttling, clean separation of concerns, deployment.",
-      },
-    ],
-  },
-  {
-    id: "react",
-    title: "React.js UI Studio",
-    tagline: "Build fast, scalable modern web apps companies actually hire for.",
-    category: "frontend",
-    level: "Intermediate (Needs Basic JS)",
-    duration: "8 Weeks",
-    schedule: "3 Live Classes / Week",
-    projectsCount: "4 Production-Style Apps",
+    projectsCount: "6 Full-Stack Projects",
     accent: "#06b6d4",
     accentSoft: "rgba(6, 182, 212, 0.14)",
-    iconLabel: "JSX",
+    iconLabel: "WEB",
     summary:
-      "Think in components. Master hooks, custom hooks, routing, API state, forms, performance optimization, and modern responsive UI architecture.",
+      "One complete path from your first line of JavaScript to shipping full-stack apps. Learn modern JavaScript, build fast interfaces with React.js, power them with Node.js & Express APIs and a real database, then deploy it all live.",
     highlights: [
-      "Component composition & unidirectional data flow",
-      "useState, useEffect, useRef, useReducer & custom hooks",
-      "Client routing, auth flows & optimistic UI",
-      "Deployment, bundle tuning & portfolio polish",
+      "Modern JavaScript: closures, async/await & the DOM",
+      "React.js: components, hooks, routing & API state",
+      "Node.js & Express: REST APIs, auth & databases",
+      "Deploy complete apps & build a job-ready portfolio",
     ],
     projects: [
-      "SaaS Subscription & Analytics Dashboard",
-      "E-Commerce Storefront with Cart & Filters",
-      "Real-Time Collaborative Notes App",
+      "Interactive Kanban Productivity Board (JavaScript)",
+      "E-Commerce Storefront with Cart & Filters (React.js)",
+      "Auth-Protected REST API with MongoDB (Node.js)",
+      "Full-Stack Capstone App — deployed live",
     ],
     syllabus: [
       {
-        week: "Weeks 1–2",
-        title: "Thinking in React & JSX",
-        topics: "Components, props, conditional UI, lists/keys, state updates & lifting state.",
+        week: "Weeks 1–4",
+        title: "Modern JavaScript Foundations",
+        topics: "ES6+ syntax, closures, array methods, DOM & events, Promises, async/await & Fetch API.",
       },
       {
-        week: "Weeks 3–4",
-        title: "Hooks & Side Effects Mastery",
-        topics: "useEffect lifecycle pitfalls, custom hooks, refs, debounced search UI.",
+        week: "Weeks 5–8",
+        title: "React.js Frontend",
+        topics: "Components, props & state, hooks, custom hooks, React Router, forms & data fetching.",
       },
       {
-        week: "Weeks 5–6",
-        title: "Routing, Context & Data Fetching",
-        topics: "React Router, Context API, loading/error boundaries, form validation.",
+        week: "Weeks 9–12",
+        title: "Node.js & Express Backend",
+        topics: "Express routing, middleware, REST API design, MongoDB/PostgreSQL, JWT auth & validation.",
       },
       {
-        week: "Weeks 7–8",
-        title: "Performance & Capstone Launch",
-        topics: "Memoization, code splitting, Tailwind/CSS architecture, Vercel deployment.",
+        week: "Weeks 13–16",
+        title: "Full-Stack Integration & Deployment",
+        topics: "Connecting React to your API, auth flows, Git workflow, deployment & portfolio capstone.",
       },
     ],
   },
   {
-    id: "nodejs",
-    title: "Node.js Backend Engineering",
-    tagline: "Design secure APIs, databases, auth & real-time servers.",
-    category: "backend",
-    level: "Intermediate (Needs Basic JS)",
-    duration: "8 Weeks",
+    id: "java",
+    title: "Java Backend with Hibernate",
+    tagline: "Core Java, SQL & Hibernate ORM — the backend stack enterprises hire for.",
+    category: "java",
+    level: "Beginner → Intermediate",
+    duration: "10 Weeks",
     schedule: "3 Live Classes / Week",
-    projectsCount: "4 Backend Systems",
-    accent: "#10b981",
-    accentSoft: "rgba(16, 185, 129, 0.14)",
-    iconLabel: "NODE",
+    projectsCount: "4 Backend Projects",
+    accent: "#ef4444",
+    accentSoft: "rgba(239, 68, 68, 0.14)",
+    iconLabel: "JAVA",
     summary:
-      "Go beyond tutorials and learn how real backends work — Express/REST APIs, JWT auth, MongoDB & PostgreSQL modeling, WebSockets, and cloud deployment.",
+      "Learn Java the right way — strong OOP fundamentals, collections and clean code — then connect your programs to real databases with SQL, JDBC and Hibernate to build solid backend applications.",
     highlights: [
-      "Node runtime, streams, buffers & event-driven I/O",
-      "RESTful API design, middleware & validation",
-      "JWT authentication, bcrypt & role-based access",
-      "Databases (PostgreSQL/MongoDB) & live deployment",
+      "Core Java & Object-Oriented Programming",
+      "Collections, exception handling & Java 8 streams",
+      "SQL, JDBC & relational database design",
+      "Hibernate ORM: entities, mappings & HQL",
     ],
     projects: [
-      "URL Shortener with Analytics & Rate Limiter",
-      "Full Auth & Role-Protected Course API",
-      "Real-Time Chat Server with WebSockets",
+      "Student Management System (Core Java + OOP)",
+      "Bank Account App with JDBC & MySQL",
+      "Library Management System with Hibernate",
     ],
     syllabus: [
       {
-        week: "Weeks 1–2",
-        title: "Node.js Runtime & HTTP Internals",
-        topics: "Modules, fs/streams, async patterns, building a raw HTTP server, Express setup.",
+        week: "Weeks 1–3",
+        title: "Core Java & OOP",
+        topics: "Syntax, control flow, methods, classes & objects, inheritance, polymorphism, interfaces.",
       },
       {
-        week: "Weeks 3–4",
-        title: "REST APIs & Database Modeling",
-        topics: "Controllers, validation, PostgreSQL/MongoDB schemas, indexing & pagination.",
+        week: "Weeks 4–5",
+        title: "Collections & Clean Java",
+        topics: "ArrayList, HashMap & Set, exception handling, file I/O, Java 8 lambdas & streams.",
       },
       {
-        week: "Weeks 5–6",
-        title: "Authentication, Security & Files",
-        topics: "Hashing, JWTs, refresh tokens, CORS, rate limiting, error middleware.",
+        week: "Weeks 6–7",
+        title: "SQL & JDBC",
+        topics: "Tables, joins & queries in MySQL, connecting Java with JDBC, CRUD operations.",
       },
       {
-        week: "Weeks 7–8",
-        title: "Real-Time WebSockets & Deploy",
-        topics: "Socket.io rooms, env configs, logging, Docker basics & cloud hosting.",
+        week: "Weeks 8–10",
+        title: "Hibernate ORM & Capstone",
+        topics: "Entities & annotations, one-to-many / many-to-many mappings, HQL, sessions & a capstone project.",
       },
     ],
   },
@@ -385,15 +366,19 @@ export const COURSES = [
 export const FAQS = [
   {
     q: "I have zero coding experience. Which course should I start with?",
-    a: "Start with Python Zero-to-Builder if you want the gentlest, fastest start into programming and automation, or DSA Mastery if you know basic syntax and want rock-solid problem-solving & interview skills!",
+    a: "Start with Python Zero-to-Builder if you want the gentlest, fastest start into programming and automation, or Interview-Ready DSA if you know basic syntax and want to crack coding interviews with the most-asked patterns!",
   },
   {
     q: "Are these pre-recorded videos or live classes?",
     a: "100% live, interactive classes in small batches (or 1-on-1). You write code alongside me, share your screen when stuck, and get real-time feedback. Every session is also recorded so you can revise anytime.",
   },
   {
-    q: "How do React.js and Node.js connect together?",
-    a: "They pair naturally! Once you finish Modern JavaScript (or already know JS basics), React.js teaches you how to build dynamic frontends and Node.js teaches you how to build the backend APIs and databases powering them.",
+    q: "What does the Full-Stack Web Development course cover?",
+    a: "Everything you need to build complete web apps: modern JavaScript first, then React.js for the frontend and Node.js & Express for the backend APIs and databases — all in one connected 16-week path.",
+  },
+  {
+    q: "Should I pick Full-Stack Web Development or Java Backend with Hibernate?",
+    a: "Choose Full-Stack if you want to build and ship complete websites and apps. Choose Java with Hibernate if you're aiming for enterprise backend roles or campus placements where Java is the main language. Not sure? We'll help you decide on the free demo call.",
   },
   {
     q: "What if I miss a class or get stuck on homework?",

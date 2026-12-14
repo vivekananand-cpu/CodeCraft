@@ -8,7 +8,7 @@ const QUESTIONS = [
     options: [
       { value: "beginner", label: "Total Beginner" },
       { value: "basics", label: "Know Basic Syntax" },
-      { value: "js-ready", label: "Know JS, Want Full-Stack" },
+      { value: "js-ready", label: "Know JavaScript Already" },
     ],
   },
   {
@@ -18,7 +18,7 @@ const QUESTIONS = [
       { value: "web", label: "Build Websites & Apps" },
       { value: "dsa", label: "Crack Interviews & DSA" },
       { value: "automation", label: "Python, Automation & Logic" },
-      { value: "backend", label: "APIs, Databases & Servers" },
+      { value: "java", label: "Java & Enterprise Backend" },
     ],
   },
 ];

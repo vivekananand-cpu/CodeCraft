@@ -20,15 +20,15 @@ const STEPS = [
 const ROADMAPS = [
   {
     tag: "POPULAR COMBO TRACK",
-    title: "Full-Stack JavaScript Developer",
-    nodes: ["Modern JavaScript", "React.js Studio", "Node.js Backend"],
+    title: "Full-Stack Web Developer",
+    nodes: ["JavaScript", "React.js", "Node.js"],
     joiner: "→",
     body: "Go from zero web knowledge to building and deploying complete frontend + backend web applications.",
   },
   {
     tag: "COMPUTER SCIENCE & INTERVIEWS",
     title: "Core Logic & Problem-Solving Track",
-    nodes: ["Python Foundations", "DSA Mastery"],
+    nodes: ["Python Foundations", "Interview-Ready DSA"],
     joiner: "+",
     body: "Build rock-solid programming intuition, fast scripting skills, and deep algorithmic mastery for exams and tech interviews.",
   },
