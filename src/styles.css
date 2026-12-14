@@ -1152,6 +1152,31 @@ button {
   margin-bottom: 0;
 }
 
+.mentor-contact {
+  display: flex;
+  gap: 0.5rem;
+  margin-top: 0.9rem;
+}
+
+.mentor-contact-link {
+  width: 34px;
+  height: 34px;
+  display: grid;
+  place-items: center;
+  border-radius: 10px;
+  color: var(--text-muted);
+  background: var(--bg-alt);
+  border: 1px solid var(--border);
+  transition: color var(--transition), border-color var(--transition), transform var(--transition);
+}
+
+.mentor-contact-link:hover,
+.mentor-contact-link:focus-visible {
+  color: var(--primary-bright);
+  border-color: var(--primary-bright);
+  transform: translateY(-2px);
+}
+
 .mentor-photo--monogram {
   display: grid;
   place-items: center;
@@ -2210,7 +2235,8 @@ button {
     padding: 1rem 1.5rem 1.5rem;
   }
 
-  .mentor-card--compact .mentor-tags {
+  .mentor-card--compact .mentor-tags,
+  .mentor-contact {
     justify-content: center;
   }
 
