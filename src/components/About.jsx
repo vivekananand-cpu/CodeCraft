@@ -63,7 +63,7 @@ function initials(name) {
 }
 
 const FACTS = [
-  { k: "Format", v: "Live Interactive (1-on-1 & Micro-Batches)" },
+  { k: "Format", v: "Live Interactive Batches" },
   { k: "Style", v: "First Principles + Live Debugging" },
   { k: "Support", v: "Code Reviews & Doubt Support" },
 ];
@@ -83,7 +83,7 @@ const PILLARS = [
   },
   {
     title: "Learn at Your Pace",
-    body: "Small cohorts and flexible 1-on-1 tracks tailored to school, college, or career switchers.",
+    body: "Live batches with weekday and weekend timings, built around school, college, or a career switch.",
   },
 ];
 

@@ -7,7 +7,7 @@ export default function Hero() {
         <div className="hero-copy">
           <div className="live-pill">
             <span className="pulse-dot" aria-hidden="true"></span>
-            <span>Live Online Classes · Small Batches &amp; 1-on-1 Mentorship</span>
+            <span>Live Online Classes · Batches for College Students</span>
           </div>
 
           <h1>

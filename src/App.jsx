@@ -10,6 +10,7 @@ import TrackFinder from "./components/TrackFinder";
 import About from "./components/About";
 import HowItWorks from "./components/HowItWorks";
 import ResumeGuide from "./components/ResumeGuide";
+import Pricing from "./components/Pricing";
 import EnrollSection from "./components/EnrollSection";
 import Faq from "./components/Faq";
 import Footer from "./components/Footer";
@@ -109,6 +110,7 @@ function HomePage() {
         <About />
         <HowItWorks />
         <ResumeGuide />
+        <Pricing courses={courses} onEnroll={jumpToEnroll} />
         <EnrollSection
           courseOptions={courseOptions}
           enrollRequest={enrollRequest}

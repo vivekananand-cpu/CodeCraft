@@ -5,7 +5,7 @@ const STEPS = [
   },
   {
     title: "Live Interactive Coding",
-    body: "No passive lectures. You code alongside me in small batches or 1-on-1, ask questions anytime, and get every session’s recording.",
+    body: "No passive lectures. You code alongside me in live batches, ask questions anytime, and get every session’s recording.",
   },
   {
     title: "Build & Ship Real Projects",

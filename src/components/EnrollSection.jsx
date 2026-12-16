@@ -1,14 +1,14 @@
 import { useEffect, useRef, useState } from "react";
 
 const FORMATS = [
-  "Small Live Batch (3–6 students)",
-  "1-on-1 Personal Mentorship",
+  "Weekday Batch",
+  "Weekend Batch",
   "Open to either",
 ];
 
 const PERKS = [
   "Live mini coding lesson in your chosen language",
-  "1-on-1 or small batch options (weekdays & weekends)",
+  "Weekday & weekend batch options",
   "Personalized syllabus roadmap — zero obligation",
 ];
 
@@ -241,7 +241,7 @@ export default function EnrollSection({ courseOptions, enrollRequest, showToast 
                   </select>
                 </div>
                 <div className="form-field">
-                  <label htmlFor="formatSelect">Preferred Format</label>
+                  <label htmlFor="formatSelect">Preferred Batch</label>
                   <select id="formatSelect" name="formatSelect" value={form.format} onChange={update("format")}>
                     {FORMATS.map((f) => (
                       <option key={f} value={f}>

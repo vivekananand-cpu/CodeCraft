@@ -7,6 +7,7 @@ const NAV_LINKS = [
   { href: "#about", label: "Mentors" },
   { href: "#how-it-works", label: "How It Works" },
   { href: "#resume", label: "Resume" },
+  { href: "#pricing", label: "Pricing" },
   { href: "#faq", label: "FAQ" },
 ];
 

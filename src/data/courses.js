@@ -372,7 +372,7 @@ export const FAQS = [
   },
   {
     q: "Are these pre-recorded videos or live classes?",
-    a: "100% live, interactive classes in small batches (or 1-on-1). You write code alongside me, share your screen when stuck, and get real-time feedback. Every session is also recorded so you can revise anytime.",
+    a: "100% live, interactive classes in batches. You write code alongside me, share your screen when stuck, and get real-time feedback. Every session is also recorded so you can revise anytime.",
   },
   {
     q: "What does the Full-Stack Web Development course cover?",
@@ -391,3 +391,24 @@ export const FAQS = [
     a: "Yes! Every student starts with a free 30-minute demo & roadmap call where we discuss your goals, write a bit of code together, and pick the best track for you.",
   },
 ];
+
+/**
+ * Course fees in INR, keyed by course id. Edit prices here.
+ * `featured` highlights one card as the most popular track.
+ */
+export const PRICING = {
+  plans: [
+    { courseId: "python", batch: 4999 },
+    { courseId: "dsa", batch: 6999 },
+    { courseId: "java", batch: 6999 },
+    { courseId: "fullstack", batch: 11999, featured: true },
+  ],
+  bundle: {
+    title: "Placement Combo",
+    courseIds: ["dsa", "fullstack"],
+    batch: 15999,
+  },
+  // Monthly instalments offered for any course priced at or above this amount.
+  instalmentsFrom: 9000,
+  instalmentCount: 3,
+};
