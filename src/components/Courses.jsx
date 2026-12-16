@@ -1,12 +1,10 @@
 import { useState } from "react";
+import { useLang } from "../i18n/LanguageContext";
 
-const FILTERS = [
-  { value: "foundations", label: "Foundations (DSA / Python)" },
-  { value: "web", label: "Full-Stack Web" },
-  { value: "java", label: "Java Backend" },
-];
+const FILTERS = ["foundations", "web", "java"];
 
 function CourseCard({ course, onViewSyllabus, onEnroll }) {
+  const { t } = useLang();
   return (
     <article
       className="course-card"
@@ -35,15 +33,15 @@ function CourseCard({ course, onViewSyllabus, onEnroll }) {
       </div>
 
       <a href="#resume" className="course-addon">
-        <span aria-hidden="true">+</span> Free resume building add-on
+        <span aria-hidden="true">+</span> {t.courses.addon}
       </a>
 
       <div className="course-actions">
         <button type="button" className="btn btn-ghost btn-sm" onClick={() => onViewSyllabus(course.id)}>
-          View Syllabus
+          {t.courses.viewSyllabus}
         </button>
-        <button type="button" className="btn btn-primary btn-sm" onClick={() => onEnroll(course.title)}>
-          Book Demo
+        <button type="button" className="btn btn-primary btn-sm" onClick={() => onEnroll(course.id)}>
+          {t.courses.bookDemo}
         </button>
       </div>
     </article>
@@ -52,26 +50,28 @@ function CourseCard({ course, onViewSyllabus, onEnroll }) {
 
 export default function Courses({ courses, onViewSyllabus, onEnroll }) {
   const [filter, setFilter] = useState("all");
+  const { t } = useLang();
+  const c = t.courses;
 
   const filtered =
     courses && (filter === "all" ? courses : courses.filter((c) => c.category === filter));
 
-  const pills = [{ value: "all", label: `All Tracks (${courses?.length ?? 4})` }, ...FILTERS];
+  const pills = [
+    { value: "all", label: c.filters.all(courses?.length ?? 4) },
+    ...FILTERS.map((value) => ({ value, label: c.filters[value] })),
+  ];
 
   return (
     <section className="section" id="courses">
       <div className="container">
         <div className="section-head">
           <div>
-            <span className="eyebrow">STRUCTURED CURRICULUM</span>
-            <h2>Four Focused Courses. Zero Fluff.</h2>
-            <p className="section-desc">
-              Whether you’re writing your first loop or shipping full-stack web apps and Java backends, every course is
-              built around live problem-solving and real projects.
-            </p>
+            <span className="eyebrow">{c.eyebrow}</span>
+            <h2>{c.title}</h2>
+            <p className="section-desc">{c.desc}</p>
           </div>
 
-          <div className="filter-bar" role="tablist" aria-label="Filter courses by track">
+          <div className="filter-bar" role="tablist" aria-label={c.filterAria}>
             {pills.map((pill) => (
               <button
                 key={pill.value}
@@ -86,9 +86,9 @@ export default function Courses({ courses, onViewSyllabus, onEnroll }) {
 
         <div className="courses-grid">
           {!courses ? (
-            <p className="courses-status">Loading courses…</p>
+            <p className="courses-status">{c.loading}</p>
           ) : !filtered.length ? (
-            <p className="courses-status">No courses in this track yet.</p>
+            <p className="courses-status">{c.empty}</p>
           ) : (
             filtered.map((course) => (
               <CourseCard

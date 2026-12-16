@@ -18,6 +18,7 @@ import SyllabusDrawer from "./components/SyllabusDrawer";
 import Toast from "./components/Toast";
 import WhatsAppButton from "./components/WhatsAppButton";
 import NotFound from "./components/NotFound";
+import { localizeCourse, useLang } from "./i18n/LanguageContext";
 
 const FALLBACK_DELAY_MS = 8000;
 
@@ -50,6 +51,7 @@ function HomePage() {
   const [drawerCourseId, setDrawerCourseId] = useState(null);
   const [enrollRequest, setEnrollRequest] = useState(null);
   const [toast, showToast] = useToast();
+  const { lang, t } = useLang();
 
   useEffect(() => {
     let cancelled = false;
@@ -75,12 +77,22 @@ function HomePage() {
     };
   }, []);
 
+  // Same courses with their text in the selected language (English stays in `courses`).
+  const localCourses = useMemo(
+    () => courses?.map((c) => localizeCourse(c, lang)) ?? null,
+    [courses, lang]
+  );
+
+  // Option values stay English: they are what gets saved to Firestore and emailed.
   const courseOptions = useMemo(() => {
     const source = courses ?? normalizeCourses(COURSES);
-    return [...source.map((c) => c.title), ...EXTRA_COURSE_OPTIONS];
-  }, [courses]);
+    return [
+      ...source.map((c) => ({ value: c.title, label: localizeCourse(c, lang).title })),
+      ...EXTRA_COURSE_OPTIONS.map((value) => ({ value, label: t.enroll.notSure })),
+    ];
+  }, [courses, lang, t]);
 
-  const drawerCourse = courses?.find((c) => c.id === drawerCourseId) ?? null;
+  const drawerCourse = localCourses?.find((c) => c.id === drawerCourseId) ?? null;
 
   const openSyllabus = useCallback(
     (courseId) => {
@@ -91,11 +103,16 @@ function HomePage() {
 
   const closeSyllabus = useCallback(() => setDrawerCourseId(null), []);
 
-  const jumpToEnroll = useCallback((courseTitle) => {
-    setDrawerCourseId(null);
-    setEnrollRequest({ title: courseTitle, nonce: Date.now() });
-    document.getElementById("enroll")?.scrollIntoView({ behavior: "smooth" });
-  }, []);
+  const jumpToEnroll = useCallback(
+    (courseId) => {
+      const source = courses ?? normalizeCourses(COURSES);
+      const title = source.find((c) => c.id === courseId)?.title;
+      setDrawerCourseId(null);
+      setEnrollRequest({ title, nonce: Date.now() });
+      document.getElementById("enroll")?.scrollIntoView({ behavior: "smooth" });
+    },
+    [courses]
+  );
 
   return (
     <>
@@ -105,12 +122,12 @@ function HomePage() {
       <main>
         <Hero />
         <StackStrip onOpenCourse={openSyllabus} />
-        <Courses courses={courses} onViewSyllabus={openSyllabus} onEnroll={jumpToEnroll} />
+        <Courses courses={localCourses} onViewSyllabus={openSyllabus} onEnroll={jumpToEnroll} />
         <TrackFinder onViewSyllabus={openSyllabus} onEnroll={jumpToEnroll} />
         <About />
         <HowItWorks />
         <ResumeGuide />
-        <Pricing courses={courses} onEnroll={jumpToEnroll} />
+        <Pricing courses={localCourses} onEnroll={jumpToEnroll} />
         <EnrollSection
           courseOptions={courseOptions}
           enrollRequest={enrollRequest}

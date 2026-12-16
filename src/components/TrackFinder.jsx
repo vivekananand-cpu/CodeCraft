@@ -1,55 +1,39 @@
 import { Fragment, useState } from "react";
 import { computeRecommendation } from "../lib/courses";
+import { useLang } from "../i18n/LanguageContext";
 
 const QUESTIONS = [
-  {
-    key: "experience",
-    label: "1. Your current coding experience",
-    options: [
-      { value: "beginner", label: "Total Beginner" },
-      { value: "basics", label: "Know Basic Syntax" },
-      { value: "js-ready", label: "Know JavaScript Already" },
-    ],
-  },
-  {
-    key: "goal",
-    label: "2. What do you want to achieve first?",
-    options: [
-      { value: "web", label: "Build Websites & Apps" },
-      { value: "dsa", label: "Crack Interviews & DSA" },
-      { value: "automation", label: "Python, Automation & Logic" },
-      { value: "java", label: "Java & Enterprise Backend" },
-    ],
-  },
+  { key: "experience", options: ["beginner", "basics", "js-ready"] },
+  { key: "goal", options: ["web", "dsa", "automation", "java"] },
 ];
 
 export default function TrackFinder({ onViewSyllabus, onEnroll }) {
+  const { t } = useLang();
+  const f = t.finder;
   const [answers, setAnswers] = useState({ experience: "beginner", goal: "web" });
-  const rec = computeRecommendation(answers);
+  const rec = computeRecommendation(answers, f.recs);
 
   return (
     <section className="section section-alt" id="track-finder">
       <div className="container">
         <div className="finder-card">
           <div className="finder-left">
-            <span className="eyebrow">NOT SURE WHERE TO START?</span>
-            <h2>Find Your Ideal Coding Track in 15 Seconds</h2>
-            <p className="section-desc">
-              Pick your current level and what excites you most — get a personalized starting point and learning path.
-            </p>
+            <span className="eyebrow">{f.eyebrow}</span>
+            <h2>{f.title}</h2>
+            <p className="section-desc">{f.desc}</p>
 
             <div className="quiz-groups">
               {QUESTIONS.map((q) => (
                 <div className="quiz-group" key={q.key}>
-                  <label className="quiz-label">{q.label}</label>
+                  <label className="quiz-label">{f.questions[q.key].label}</label>
                   <div className="quiz-options">
-                    {q.options.map((opt) => (
+                    {q.options.map((value) => (
                       <button
-                        key={opt.value}
-                        className={`quiz-opt${answers[q.key] === opt.value ? " active" : ""}`}
-                        onClick={() => setAnswers((a) => ({ ...a, [q.key]: opt.value }))}
+                        key={value}
+                        className={`quiz-opt${answers[q.key] === value ? " active" : ""}`}
+                        onClick={() => setAnswers((a) => ({ ...a, [q.key]: value }))}
                       >
-                        {opt.label}
+                        {f.questions[q.key].options[value]}
                       </button>
                     ))}
                   </div>
@@ -61,7 +45,7 @@ export default function TrackFinder({ onViewSyllabus, onEnroll }) {
           <div className="finder-result" aria-live="polite">
             <div>
               <span className="result-tag">{rec.tag}</span>
-              <h3>Start with {rec.courseTitle}</h3>
+              <h3>{f.startWith(rec.courseTitle)}</h3>
             </div>
             <p>{rec.reason}</p>
             <div className="path-chain">
@@ -74,10 +58,10 @@ export default function TrackFinder({ onViewSyllabus, onEnroll }) {
             </div>
             <div className="course-actions">
               <button type="button" className="btn btn-ghost btn-sm" onClick={() => onViewSyllabus(rec.courseId)}>
-                Inspect Syllabus
+                {f.inspect}
               </button>
-              <button type="button" className="btn btn-primary btn-sm" onClick={() => onEnroll(rec.courseTitle)}>
-                Book Free Demo
+              <button type="button" className="btn btn-primary btn-sm" onClick={() => onEnroll(rec.courseId)}>
+                {f.bookDemo}
               </button>
             </div>
           </div>

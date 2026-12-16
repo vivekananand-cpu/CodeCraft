@@ -1,34 +1,27 @@
 import { useEffect, useRef, useState } from "react";
+import { useLang } from "../i18n/LanguageContext";
 
-const FORMATS = [
-  "Weekday Batch",
-  "Weekend Batch",
-  "Open to either",
-];
-
-const PERKS = [
-  "Live mini coding lesson in your chosen language",
-  "Weekday & weekend batch options",
-  "Personalized syllabus roadmap — zero obligation",
-];
+// English values are what get saved to Firestore; labels come from enroll.formats in i18n.
+const FORMATS = ["Weekday Batch", "Weekend Batch", "Open to either"];
 
 const EMAIL_REGEX = /^[^\s@]+@[^\s@]+\.[^\s@]+$/;
 const PHONE_ALLOWED_REGEX = /^[+\d\s().-]+$/;
 const NO_ERRORS = { name: "", email: "", phone: "" };
 
+// Returns error keys (see enroll.errors in i18n), so messages follow the language.
 function validate({ name, email, phone }) {
   const errors = { ...NO_ERRORS };
   const digitsOnly = phone.replace(/\D/g, "");
 
-  if (!name) errors.name = "Please enter your name.";
-  else if (name.length < 2) errors.name = "Name must be at least 2 characters.";
+  if (!name) errors.name = "nameRequired";
+  else if (name.length < 2) errors.name = "nameShort";
 
-  if (!email) errors.email = "Please enter your email address.";
-  else if (!EMAIL_REGEX.test(email)) errors.email = "Please enter a valid email (e.g., name@example.com).";
+  if (!email) errors.email = "emailRequired";
+  else if (!EMAIL_REGEX.test(email)) errors.email = "emailInvalid";
 
-  if (!phone) errors.phone = "Please enter your phone or WhatsApp number.";
+  if (!phone) errors.phone = "phoneRequired";
   else if (!PHONE_ALLOWED_REGEX.test(phone) || digitsOnly.length < 7 || digitsOnly.length > 15)
-    errors.phone = "Please enter a valid phone number (7–15 digits).";
+    errors.phone = "phoneInvalid";
 
   return errors;
 }
@@ -52,18 +45,23 @@ function Field({ id, label, error, inputRef, ...inputProps }) {
 }
 
 export default function EnrollSection({ courseOptions, enrollRequest, showToast }) {
+  const { t } = useLang();
+  const e = t.enroll;
+  const optionValues = courseOptions.map((o) => o.value);
+  const courseLabel = (value) => courseOptions.find((o) => o.value === value)?.label ?? value;
+
   const emptyForm = () => ({
     name: "",
     email: "",
     phone: "",
-    course: courseOptions[0] ?? "",
+    course: optionValues[0] ?? "",
     format: FORMATS[0],
     goal: "",
   });
 
   const [form, setForm] = useState(emptyForm);
   const [errors, setErrors] = useState(NO_ERRORS);
-  const [formError, setFormError] = useState("");
+  const [formError, setFormError] = useState(false);
   const [submitting, setSubmitting] = useState(false);
   const [success, setSuccess] = useState(null);
 
@@ -73,14 +71,15 @@ export default function EnrollSection({ courseOptions, enrollRequest, showToast 
 
   // Keep the selected course valid when the course list loads from Firestore.
   useEffect(() => {
-    setForm((f) => (courseOptions.includes(f.course) ? f : { ...f, course: courseOptions[0] ?? "" }));
+    const values = courseOptions.map((o) => o.value);
+    setForm((f) => (values.includes(f.course) ? f : { ...f, course: values[0] ?? "" }));
   }, [courseOptions]);
 
   // "Book Demo" buttons elsewhere on the page preselect a course and focus the form.
   useEffect(() => {
     if (!enrollRequest) return;
     setSuccess(null);
-    if (courseOptions.includes(enrollRequest.title)) {
+    if (optionValues.includes(enrollRequest.title)) {
       setForm((f) => ({ ...f, course: enrollRequest.title }));
     }
     const t = setTimeout(() => nameRef.current?.focus(), 450);
@@ -88,24 +87,24 @@ export default function EnrollSection({ courseOptions, enrollRequest, showToast 
     // eslint-disable-next-line react-hooks/exhaustive-deps
   }, [enrollRequest]);
 
-  const update = (key) => (e) => {
-    const value = e.target.value;
+  const update = (key) => (ev) => {
+    const value = ev.target.value;
     setForm((f) => ({ ...f, [key]: value }));
     if (key in NO_ERRORS) {
       setErrors((errs) => ({ ...errs, [key]: "" }));
-      setFormError("");
+      setFormError(false);
     }
   };
 
   const resetForm = () => {
     setForm(emptyForm());
     setErrors(NO_ERRORS);
-    setFormError("");
+    setFormError(false);
   };
 
-  const handleSubmit = async (e) => {
-    e.preventDefault();
-    setFormError("");
+  const handleSubmit = async (ev) => {
+    ev.preventDefault();
+    setFormError(false);
 
     const payload = {
       name: form.name.trim(),
@@ -126,7 +125,7 @@ export default function EnrollSection({ courseOptions, enrollRequest, showToast 
 
     if (firstInvalid) {
       firstInvalid[1].current?.focus();
-      showToast("Please fix the highlighted form fields.", true);
+      showToast(e.toastFix, true);
       return;
     }
 
@@ -136,11 +135,11 @@ export default function EnrollSection({ courseOptions, enrollRequest, showToast 
       const refId = await registerStudent(payload);
       resetForm();
       setSuccess({ ...payload, refId });
-      showToast("✓ Registration successful! Your demo request is booked.");
+      showToast(e.toastSuccess);
     } catch (error) {
       console.error("Error adding registration:", error);
-      setFormError("Could not submit right now. Please check your connection or Firestore rules and try again.");
-      showToast("Submission failed. Please try again.", true);
+      setFormError(true);
+      showToast(e.toastFail, true);
     } finally {
       setSubmitting(false);
     }
@@ -157,15 +156,12 @@ export default function EnrollSection({ courseOptions, enrollRequest, showToast 
       <div className="container">
         <div className="enroll-card">
           <div className="enroll-info">
-            <span className="eyebrow">START WITH ZERO RISK</span>
-            <h2>Book Your Free 30-Minute Demo Class</h2>
-            <p className="section-desc">
-              Tell me what you want to learn and your current level. We’ll schedule a friendly live demo session where
-              you’ll experience my teaching style firsthand and leave with a custom learning plan.
-            </p>
+            <span className="eyebrow">{e.eyebrow}</span>
+            <h2>{e.title}</h2>
+            <p className="section-desc">{e.desc}</p>
 
             <ul className="demo-perks">
-              {PERKS.map((perk) => (
+              {e.perks.map((perk) => (
                 <li key={perk}>
                   <span className="check-icon">✓</span>
                   <span>{perk}</span>
@@ -176,76 +172,82 @@ export default function EnrollSection({ courseOptions, enrollRequest, showToast 
 
           {success ? (
             <div className="form-success" role="status" aria-live="polite">
-              <div className="success-badge">✓ Registration Confirmed!</div>
-              <h3>Awesome, {success.name} — your demo is booked!</h3>
+              <div className="success-badge">{e.successBadge}</div>
+              <h3>{e.successTitle(success.name)}</h3>
               <p>
-                Your free 30-minute demo request for "{success.classId}" ({success.format}) has been saved. We'll
-                reach out via {success.email} or {success.phone}.
+                {e.successBody(
+                  courseLabel(success.classId),
+                  e.formats[success.format] ?? success.format,
+                  success.email,
+                  success.phone
+                )}
               </p>
-              <div className="confirm-meta">Reference ID: {success.refId}</div>
+              <div className="confirm-meta">
+                {e.refId} {success.refId}
+              </div>
               <div className="success-actions">
                 <button type="button" className="btn btn-primary" onClick={bookAnother}>
-                  Book Another Demo
+                  {e.bookAnother}
                 </button>
-                <a href="#courses" className="btn btn-ghost">Explore Courses</a>
+                <a href="#courses" className="btn btn-ghost">{e.explore}</a>
               </div>
             </div>
           ) : (
             <form className="enroll-form" noValidate onSubmit={handleSubmit}>
               <Field
                 id="studentName"
-                label="Your Name"
+                label={e.labels.name}
                 type="text"
-                placeholder="e.g., Ananya Sharma"
+                placeholder={e.placeholders.name}
                 autoComplete="name"
                 value={form.name}
                 onChange={update("name")}
-                error={errors.name}
+                error={errors.name && e.errors[errors.name]}
                 inputRef={nameRef}
               />
 
               <div className="form-row">
                 <Field
                   id="studentEmail"
-                  label="Email"
+                  label={e.labels.email}
                   type="email"
                   placeholder="you@email.com"
                   autoComplete="email"
                   value={form.email}
                   onChange={update("email")}
-                  error={errors.email}
+                  error={errors.email && e.errors[errors.email]}
                   inputRef={emailRef}
                 />
                 <Field
                   id="studentPhone"
-                  label="Phone Number"
+                  label={e.labels.phone}
                   type="tel"
                   placeholder="+91 98765 43210"
                   autoComplete="tel"
                   value={form.phone}
                   onChange={update("phone")}
-                  error={errors.phone}
+                  error={errors.phone && e.errors[errors.phone]}
                   inputRef={phoneRef}
                 />
               </div>
 
               <div className="form-row">
                 <div className="form-field">
-                  <label htmlFor="courseSelect">Course Interest</label>
+                  <label htmlFor="courseSelect">{e.labels.course}</label>
                   <select id="courseSelect" name="courseSelect" value={form.course} onChange={update("course")}>
-                    {courseOptions.map((title) => (
-                      <option key={title} value={title}>
-                        {title}
+                    {courseOptions.map((o) => (
+                      <option key={o.value} value={o.value}>
+                        {o.label}
                       </option>
                     ))}
                   </select>
                 </div>
                 <div className="form-field">
-                  <label htmlFor="formatSelect">Preferred Batch</label>
+                  <label htmlFor="formatSelect">{e.labels.format}</label>
                   <select id="formatSelect" name="formatSelect" value={form.format} onChange={update("format")}>
                     {FORMATS.map((f) => (
                       <option key={f} value={f}>
-                        {f}
+                        {e.formats[f]}
                       </option>
                     ))}
                   </select>
@@ -253,25 +255,25 @@ export default function EnrollSection({ courseOptions, enrollRequest, showToast 
               </div>
 
               <div className="form-field">
-                <label htmlFor="studentGoal">Your Current Level &amp; Goal (Optional)</label>
+                <label htmlFor="studentGoal">{e.labels.goal}</label>
                 <textarea
                   id="studentGoal"
                   name="studentGoal"
                   rows="3"
-                  placeholder="e.g., First-year CS student wanting to master DSA, or beginner looking to build React + Node apps..."
+                  placeholder={e.placeholders.goal}
                   value={form.goal}
                   onChange={update("goal")}
                 />
               </div>
 
               <div className="form-alert error" role="alert" hidden={!formError}>
-                {formError}
+                {formError && e.formError}
               </div>
 
               <button type="submit" className="btn btn-primary btn-lg btn-block" disabled={submitting}>
-                {submitting ? "Submitting Request..." : "Request Free Demo Class"}
+                {submitting ? e.submitting : e.submit}
               </button>
-              <p className="form-note">Instant confirmation — we’ll reach out via email or phone to schedule your slot.</p>
+              <p className="form-note">{e.note}</p>
             </form>
           )}
         </div>

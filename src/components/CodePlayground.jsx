@@ -1,6 +1,7 @@
 import { useEffect, useMemo, useRef, useState } from "react";
 import { PLAYGROUND_SNIPPETS } from "../data/courses";
 import { highlightCode } from "../lib/highlight";
+import { useLang } from "../i18n/LanguageContext";
 
 const TABS = [
   { lang: "dsa", label: "DSA" },
@@ -16,7 +17,10 @@ const LINE_DELAY_MS = 180;
 export default function CodePlayground() {
   const [activeLang, setActiveLang] = useState("dsa");
   const [lines, setLines] = useState([]);
-  const [status, setStatus] = useState("Ready");
+  const { t } = useLang();
+  const p = t.playground;
+  // "running" | "done": stored as a key so the label follows the language.
+  const [status, setStatus] = useState("running");
   const [copied, setCopied] = useState(false);
   const [runId, setRunId] = useState(0);
   const timersRef = useRef([]);
@@ -27,11 +31,11 @@ export default function CodePlayground() {
   // Play the snippet's output line by line whenever a tab is picked or "Run Code" is pressed.
   useEffect(() => {
     setLines([]);
-    setStatus("Running...");
+    setStatus("running");
     timersRef.current = snippet.output.map((line, idx) =>
       setTimeout(() => {
         setLines((prev) => [...prev, line]);
-        if (idx === snippet.output.length - 1) setStatus("Executed • 0 errors");
+        if (idx === snippet.output.length - 1) setStatus("done");
       }, idx * LINE_DELAY_MS)
     );
     return () => timersRef.current.forEach(clearTimeout);
@@ -58,13 +62,13 @@ export default function CodePlayground() {
   };
 
   return (
-    <div className="hero-studio" aria-label="Interactive coding playground preview">
+    <div className="hero-studio" aria-label={p.aria}>
       <div className="studio-window">
         <div className="studio-topbar">
           <div className="window-dots" aria-hidden="true">
             <span></span><span></span><span></span>
           </div>
-          <div className="studio-tabs" role="tablist" aria-label="Language examples">
+          <div className="studio-tabs" role="tablist" aria-label={p.tabsAria}>
             {TABS.map((tab) => (
               <button
                 key={tab.lang}
@@ -85,14 +89,14 @@ export default function CodePlayground() {
             <span className="lang-badge">{snippet.badge}</span>
           </div>
           <div className="studio-controls">
-            <button className="mini-btn" title="Copy snippet" onClick={copyCode}>
-              {copied ? "Copied ✓" : "Copy"}
+            <button className="mini-btn" title={p.copyTitle} onClick={copyCode}>
+              {copied ? p.copied : p.copy}
             </button>
             <button className="run-btn" onClick={() => setRunId((n) => n + 1)}>
               <svg width="13" height="13" viewBox="0 0 24 24" fill="currentColor">
                 <path d="M8 5v14l11-7z" />
               </svg>
-              <span>Run Code</span>
+              <span>{p.run}</span>
             </button>
           </div>
         </div>
@@ -103,8 +107,8 @@ export default function CodePlayground() {
 
         <div className="terminal-drawer">
           <div className="terminal-head">
-            <span>TERMINAL OUTPUT</span>
-            <span className="terminal-status">{status}</span>
+            <span>{p.terminal}</span>
+            <span className="terminal-status">{p[status]}</span>
           </div>
           <div className="terminal-body" aria-live="polite">
             {lines.map((line, i) => {

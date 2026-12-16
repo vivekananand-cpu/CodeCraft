@@ -1,30 +1,6 @@
-const COURSE_FEATURES = [
-  {
-    title: "1-on-1 Resume Build Session",
-    body: "We build your resume together, live, from a blank page to a recruiter-ready PDF.",
-  },
-  {
-    title: "Project & Experience Makeover",
-    body: "Turn your college projects and internships into strong points that recruiters notice.",
-  },
-  {
-    title: "ATS-Friendly Template",
-    body: "Get our proven developer resume template, the same one in the preview.",
-  },
-  {
-    title: "GitHub & LinkedIn Polish",
-    body: "Make your profiles and pinned repos back up everything your resume claims.",
-  },
-  {
-    title: "Role-Specific Versions",
-    body: "Separate resume versions for frontend, backend, full-stack and internship roles.",
-  },
-  {
-    title: "Review Until It’s Ready",
-    body: "Unlimited feedback rounds until you’re confident sending it out.",
-  },
-];
+import { useLang } from "../i18n/LanguageContext";
 
+// The sample resume stays in English on purpose: real developer resumes are written in English.
 function SampleResume() {
   return (
     <div className="resume-paper" aria-hidden="true">
@@ -89,23 +65,23 @@ function SampleResume() {
 }
 
 export default function ResumeGuide() {
+  const { t } = useLang();
+  const r = t.resume;
+
   return (
     <section className="section" id="resume">
       <div className="container">
         <div className="section-head centered">
-          <span className="eyebrow">FREE ADD-ON · INCLUDED WITH EVERY COURSE</span>
-          <h2>Free Resume Building Add-On</h2>
-          <p className="section-desc">
-            Great code gets you the job, and a great resume gets you the interview. Whichever course
-            you join, you also get our resume building sessions at no extra cost.
-          </p>
+          <span className="eyebrow">{r.eyebrow}</span>
+          <h2>{r.title}</h2>
+          <p className="section-desc">{r.desc}</p>
         </div>
 
         <div className="resume-grid">
           <div className="resume-features">
             <ul className="resume-steps">
-              {COURSE_FEATURES.map((f) => (
-                <li className="resume-step" key={f.title}>
+              {r.features.map((f, i) => (
+                <li className="resume-step" key={i}>
                   <span className="resume-step-check" aria-hidden="true">✓</span>
                   <div>
                     <h3>{f.title}</h3>
@@ -115,7 +91,7 @@ export default function ResumeGuide() {
               ))}
             </ul>
             <a href="#enroll" className="btn btn-primary resume-cta">
-              Book Free Demo
+              {r.bookDemo}
             </a>
           </div>
 
@@ -130,9 +106,9 @@ export default function ResumeGuide() {
                     <path d="M8 11V7a4 4 0 0 1 8 0v4" />
                   </svg>
                 </span>
-                <h3>Want a Resume Like This?</h3>
-                <p>Join any course and we’ll build yours together, free.</p>
-                <a href="#enroll" className="btn btn-primary btn-sm">Book Free Demo</a>
+                <h3>{r.lockTitle}</h3>
+                <p>{r.lockBody}</p>
+                <a href="#enroll" className="btn btn-primary btn-sm">{r.bookDemo}</a>
               </div>
             </div>
           </div>

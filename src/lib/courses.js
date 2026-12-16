@@ -34,53 +34,46 @@ export function normalizeCourses(list) {
   return (Array.isArray(list) ? list : []).map(normalizeCourse).filter((c) => c.id && c.title);
 }
 
-export function computeRecommendation({ experience, goal }) {
+/**
+ * Pick the starting course for the Track Finder answers.
+ * `recs` is the language's `finder.recs` text (see i18n/en.jsx).
+ */
+export function computeRecommendation({ experience, goal }, recs) {
   if (goal === "dsa") {
+    const r = recs.dsa;
     return {
-      tag: "RECOMMENDED STARTING TRACK",
+      tag: r.tag,
       courseId: "dsa",
-      courseTitle: "Interview-Ready DSA",
-      reason:
-        experience === "beginner"
-          ? "Start from the basics and learn the most-asked interview patterns step by step — ideal for placements and coding interviews."
-          : "Since you already know basic syntax, jump straight into the most-asked interview patterns and timed mock rounds.",
-      path: ["Problem-Solving Basics", "Most-Asked Patterns", "Mock Interviews"],
+      courseTitle: r.courseTitle,
+      reason: experience === "beginner" ? r.reasonBeginner : r.reason,
+      path: r.path,
     };
   }
 
   if (goal === "automation") {
-    return {
-      tag: "FASTEST ON-RAMP TO CODING",
-      courseId: "python",
-      courseTitle: "Python Zero-to-Builder",
-      reason:
-        "Python lets you focus 100% on problem-solving and building useful scripts, bots, and APIs without getting bogged down by verbose syntax.",
-      path: ["Python Basics", "Automation & APIs", "FastAPI + SQLite"],
-    };
+    const r = recs.automation;
+    return { tag: r.tag, courseId: "python", courseTitle: r.courseTitle, reason: r.reason, path: r.path };
   }
 
   if (goal === "java") {
+    const r = recs.java;
     return {
-      tag: "ENTERPRISE BACKEND TRACK",
+      tag: r.tag,
       courseId: "java",
-      courseTitle: "Java Backend with Hibernate",
-      reason:
-        experience === "beginner"
-          ? "Start with Core Java and OOP from scratch, then learn to connect your code to real databases with SQL, JDBC and Hibernate."
-          : "Use your basics to master OOP, collections and Java 8, then build database-backed applications with Hibernate ORM.",
-      path: ["Core Java & OOP", "SQL & JDBC", "Hibernate ORM"],
+      courseTitle: r.courseTitle,
+      reason: experience === "beginner" ? r.reasonBeginner : r.reason,
+      path: r.path,
     };
   }
 
   // Default: goal === "web"
+  const r = recs.web;
+  const jsReady = experience === "js-ready";
   return {
-    tag: experience === "js-ready" ? "FAST-TRACK FULL-STACK" : "WEB DEVELOPMENT LAUNCHPAD",
+    tag: jsReady ? r.tagJs : r.tag,
     courseId: "fullstack",
-    courseTitle: "Full-Stack Web Development",
-    reason:
-      experience === "js-ready"
-        ? "You already know JavaScript, so you'll move quickly through the basics and spend most of your time on React.js, Node.js APIs and deployment."
-        : "One connected path: learn modern JavaScript, build interfaces with React.js, then power them with Node.js & Express — and deploy it all live.",
-    path: ["JavaScript", "React.js", "Node.js & Deploy"],
+    courseTitle: r.courseTitle,
+    reason: jsReady ? r.reasonJs : r.reason,
+    path: r.path,
   };
 }

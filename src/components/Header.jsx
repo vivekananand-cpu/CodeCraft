@@ -1,15 +1,8 @@
 import { useEffect, useRef, useState } from "react";
 import { BrandMark, BrandText } from "./BrandMark";
+import { useLang } from "../i18n/LanguageContext";
 
-const NAV_LINKS = [
-  { href: "#courses", label: "Courses" },
-  { href: "#track-finder", label: "Find Your Track" },
-  { href: "#about", label: "Mentors" },
-  { href: "#how-it-works", label: "How It Works" },
-  { href: "#resume", label: "Resume" },
-  { href: "#pricing", label: "Pricing" },
-  { href: "#faq", label: "FAQ" },
-];
+const NAV_IDS = ["courses", "track-finder", "about", "how-it-works", "resume", "pricing", "faq"];
 
 function useTheme() {
   const [theme, setTheme] = useState(
@@ -31,6 +24,8 @@ function useTheme() {
 
 export default function Header() {
   const toggleTheme = useTheme();
+  const { t, toggleLang } = useLang();
+  const navLinks = NAV_IDS.map((id) => ({ href: `#${id}`, label: t.header.nav[id] }));
   const [menuOpen, setMenuOpen] = useState(false);
   const menuBtnRef = useRef(null);
   const mobileNavRef = useRef(null);
@@ -62,7 +57,7 @@ export default function Header() {
         <a
           href="#top"
           className="brand"
-          aria-label="CodeCraft by Vivek Home"
+          aria-label={t.header.brandAria}
           onClick={(e) => {
             e.preventDefault();
             window.scrollTo({ top: 0, behavior: "smooth" });
@@ -73,8 +68,8 @@ export default function Header() {
           <BrandText />
         </a>
 
-        <nav className="nav-links" aria-label="Primary navigation">
-          {NAV_LINKS.map((link) => (
+        <nav className="nav-links" aria-label={t.header.navAria}>
+          {navLinks.map((link) => (
             <a key={link.href} href={link.href}>
               {link.label}
             </a>
@@ -83,9 +78,23 @@ export default function Header() {
 
         <div className="header-actions">
           <button
+            type="button"
+            className="lang-btn"
+            aria-label={t.lang.switchAria}
+            title={t.lang.switchAria}
+            onClick={toggleLang}
+          >
+            <svg width="16" height="16" viewBox="0 0 24 24" fill="none" stroke="currentColor" strokeWidth="2"
+              strokeLinecap="round" strokeLinejoin="round" aria-hidden="true">
+              <circle cx="12" cy="12" r="10" />
+              <path d="M2 12h20M12 2a15.3 15.3 0 0 1 4 10 15.3 15.3 0 0 1-4 10 15.3 15.3 0 0 1-4-10 15.3 15.3 0 0 1 4-10z" />
+            </svg>
+            <span>{t.lang.switchTo}</span>
+          </button>
+          <button
             className="icon-btn"
-            aria-label="Toggle light or dark theme"
-            title="Switch theme"
+            aria-label={t.header.themeAria}
+            title={t.header.themeTitle}
             onClick={toggleTheme}
           >
             <svg className="icon-sun" width="18" height="18" viewBox="0 0 24 24" fill="none" stroke="currentColor"
@@ -98,11 +107,11 @@ export default function Header() {
               <path d="M21 12.79A9 9 0 1 1 11.21 3 7 7 0 0 0 21 12.79z"></path>
             </svg>
           </button>
-          <a href="#enroll" className="btn btn-primary btn-sm">Book Free Demo</a>
+          <a href="#enroll" className="btn btn-primary btn-sm">{t.header.bookDemo}</a>
           <button
             ref={menuBtnRef}
             className="icon-btn mobile-menu-btn"
-            aria-label="Open menu"
+            aria-label={t.header.openMenu}
             aria-expanded={menuOpen}
             onClick={() => setMenuOpen((open) => !open)}
           >
@@ -115,13 +124,13 @@ export default function Header() {
       </div>
 
       <div className="mobile-nav" ref={mobileNavRef} hidden={!menuOpen}>
-        {NAV_LINKS.map((link) => (
+        {navLinks.map((link) => (
           <a key={link.href} href={link.href} onClick={closeMenu}>
             {link.label}
           </a>
         ))}
         <a href="#enroll" className="btn btn-primary" onClick={closeMenu}>
-          Book Free Demo
+          {t.header.bookDemo}
         </a>
       </div>
     </header>

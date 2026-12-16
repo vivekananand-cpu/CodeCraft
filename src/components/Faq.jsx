@@ -1,7 +1,8 @@
 import { useState } from "react";
-import { FAQS } from "../data/courses";
+import { useLang } from "../i18n/LanguageContext";
 
 export default function Faq() {
+  const { t } = useLang();
   const [openSet, setOpenSet] = useState(() => new Set([0]));
 
   const toggle = (idx) =>
@@ -15,15 +16,15 @@ export default function Faq() {
     <section className="section" id="faq">
       <div className="container faq-wrap">
         <div className="section-head centered">
-          <span className="eyebrow">COMMON QUESTIONS</span>
-          <h2>Frequently Asked Questions</h2>
+          <span className="eyebrow">{t.faq.eyebrow}</span>
+          <h2>{t.faq.title}</h2>
         </div>
 
         <div className="faq-list">
-          {FAQS.map((item, idx) => {
+          {t.faq.items.map((item, idx) => {
             const isOpen = openSet.has(idx);
             return (
-              <div className={`faq-item${isOpen ? " open" : ""}`} key={item.q}>
+              <div className={`faq-item${isOpen ? " open" : ""}`} key={idx}>
                 <button type="button" className="faq-trigger" aria-expanded={isOpen} onClick={() => toggle(idx)}>
                   <span>{item.q}</span>
                   <span className="faq-plus" aria-hidden="true">+</span>

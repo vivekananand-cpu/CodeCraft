@@ -3,9 +3,10 @@
    ========================================================== */
 
 :root {
-  --font-display: "Space Grotesk", -apple-system, BlinkMacSystemFont, sans-serif;
-  --font-sans: "Inter", -apple-system, BlinkMacSystemFont, sans-serif;
-  --font-mono: "JetBrains Mono", ui-monospace, SFMono-Regular, monospace;
+  /* Noto Sans Devanagari renders the Marathi text; Latin letters keep using the first font. */
+  --font-display: "Space Grotesk", "Noto Sans Devanagari", -apple-system, BlinkMacSystemFont, sans-serif;
+  --font-sans: "Inter", "Noto Sans Devanagari", -apple-system, BlinkMacSystemFont, sans-serif;
+  --font-mono: "JetBrains Mono", "Noto Sans Devanagari", ui-monospace, SFMono-Regular, monospace;
 
   --radius-sm: 8px;
   --radius-md: 14px;
@@ -2759,4 +2760,55 @@ button {
     flex-direction: column;
     align-items: flex-start;
   }
+}
+
+/* ==========================================================
+   Language switch & Marathi (Devanagari) typography
+   ========================================================== */
+.lang-btn {
+  display: inline-flex;
+  align-items: center;
+  gap: 0.4rem;
+  height: 38px;
+  padding: 0 0.75rem;
+  border-radius: 10px;
+  border: 1px solid var(--border);
+  background: var(--surface);
+  color: var(--text-muted);
+  font-size: 0.86rem;
+  font-weight: 600;
+  white-space: nowrap;
+  transition: all var(--transition);
+}
+
+.lang-btn:hover {
+  color: var(--text);
+  border-color: var(--border-strong);
+}
+
+@media (max-width: 480px) {
+  .lang-btn svg {
+    display: none;
+  }
+
+  .lang-btn {
+    padding: 0 0.6rem;
+  }
+}
+
+/* Letter-spacing breaks the joined headline (shirorekha) of Devanagari letters. */
+:lang(mr) * {
+  letter-spacing: normal !important;
+}
+
+/* Vowel signs above and below the letters need taller lines than Latin text. */
+:lang(mr) h1,
+:lang(mr) h2,
+:lang(mr) h3,
+:lang(mr) h4 {
+  line-height: 1.4;
+}
+
+:lang(mr) body {
+  line-height: 1.75;
 }

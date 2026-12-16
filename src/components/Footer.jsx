@@ -1,19 +1,8 @@
 import { BrandText, FooterBrandMark } from "./BrandMark";
+import { useLang } from "../i18n/LanguageContext";
 
-const COURSE_LINKS = [
-  { id: "dsa", label: "Interview-Ready DSA" },
-  { id: "python", label: "Python" },
-  { id: "fullstack", label: "Full-Stack Web Development" },
-  { id: "java", label: "Java & Hibernate" },
-];
-
-const EXPLORE_LINKS = [
-  { href: "#track-finder", label: "Track Finder" },
-  { href: "#about", label: "Mentors" },
-  { href: "#how-it-works", label: "How Classes Work" },
-  { href: "#resume", label: "Free Resume Add-On" },
-  { href: "#enroll", label: "Book Free Demo" },
-];
+const COURSE_IDS = ["dsa", "python", "fullstack", "java"];
+const EXPLORE_IDS = ["track-finder", "about", "how-it-works", "resume", "enroll"];
 
 function scrollToTop(e) {
   e.preventDefault();
@@ -22,6 +11,8 @@ function scrollToTop(e) {
 }
 
 export default function Footer({ onOpenCourse }) {
+  const { t } = useLang();
+  const f = t.footer;
   return (
     <footer className="site-footer">
       <div className="container footer-inner">
@@ -30,31 +21,31 @@ export default function Footer({ onOpenCourse }) {
             <FooterBrandMark />
             <BrandText />
           </a>
-          <p>Live, project-driven coding mentorship in DSA, Python, Full-Stack Web Development &amp; Java.</p>
+          <p>{f.tagline}</p>
         </div>
 
         <div className="footer-links">
           <div>
-            <h5>Courses</h5>
-            {COURSE_LINKS.map((c) => (
-              <a key={c.id} href="#courses" onClick={() => onOpenCourse(c.id)}>
-                {c.label}
+            <h5>{f.coursesHead}</h5>
+            {COURSE_IDS.map((id) => (
+              <a key={id} href="#courses" onClick={() => onOpenCourse(id)}>
+                {f.courses[id]}
               </a>
             ))}
           </div>
           <div>
-            <h5>Explore</h5>
-            {EXPLORE_LINKS.map((l) => (
-              <a key={l.href} href={l.href}>
-                {l.label}
+            <h5>{f.exploreHead}</h5>
+            {EXPLORE_IDS.map((id) => (
+              <a key={id} href={`#${id}`}>
+                {f.explore[id]}
               </a>
             ))}
           </div>
         </div>
       </div>
       <div className="container footer-bottom">
-        <span>© {new Date().getFullYear()} CodeCraft by Vivek. Built with care for future engineers.</span>
-        <a href="#top" className="back-top" onClick={scrollToTop}>Back to top ↑</a>
+        <span>{f.copyright(new Date().getFullYear())}</span>
+        <a href="#top" className="back-top" onClick={scrollToTop}>{f.backTop}</a>
       </div>
     </footer>
   );

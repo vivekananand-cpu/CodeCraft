@@ -1,7 +1,9 @@
 import { useEffect, useRef } from "react";
-import { SITE_CONFIG } from "../data/courses";
+import { useLang } from "../i18n/LanguageContext";
 
 export default function SyllabusDrawer({ course, onClose, onEnroll }) {
+  const { t } = useLang();
+  const d = t.drawer;
   const closeBtnRef = useRef(null);
   const isOpen = Boolean(course);
 
@@ -31,9 +33,9 @@ export default function SyllabusDrawer({ course, onClose, onEnroll }) {
         <div className="drawer-header">
           <div>
             <span className="drawer-eyebrow">{course ? `${course.level} · ~${course.duration}` : ""}</span>
-            <h3 id="drawerTitle">{course?.title ?? "Course Syllabus"}</h3>
+            <h3 id="drawerTitle">{course?.title ?? d.fallbackTitle}</h3>
           </div>
-          <button className="icon-btn" ref={closeBtnRef} aria-label="Close syllabus drawer" onClick={onClose}>
+          <button className="icon-btn" ref={closeBtnRef} aria-label={d.closeAria} onClick={onClose}>
             <svg width="20" height="20" viewBox="0 0 24 24" fill="none" stroke="currentColor" strokeWidth="2"
               strokeLinecap="round">
               <path d="M18 6L6 18M6 6l12 12" />
@@ -53,8 +55,8 @@ export default function SyllabusDrawer({ course, onClose, onEnroll }) {
               </div>
 
               <div>
-                <div className="drawer-section-title">WEEK-BY-WEEK SYLLABUS</div>
-                <p className="drawer-note">{SITE_CONFIG.durationNote}</p>
+                <div className="drawer-section-title">{d.weekly}</div>
+                <p className="drawer-note">{t.durationNote}</p>
                 <div className="module-list">
                   {course.syllabus.map((mod) => (
                     <div className="module-item" key={mod.week + mod.title}>
@@ -67,7 +69,7 @@ export default function SyllabusDrawer({ course, onClose, onEnroll }) {
               </div>
 
               <div>
-                <div className="drawer-section-title">CAPSTONE PROJECTS YOU WILL BUILD</div>
+                <div className="drawer-section-title">{d.capstone}</div>
                 <ul className="project-pills">
                   {course.projects.map((p) => (
                     <li key={p}>{p}</li>
@@ -79,8 +81,8 @@ export default function SyllabusDrawer({ course, onClose, onEnroll }) {
         </div>
 
         <div className="drawer-footer">
-          <button className="btn btn-primary btn-block" onClick={() => course && onEnroll(course.title)}>
-            Book Free Demo for This Course
+          <button className="btn btn-primary btn-block" onClick={() => course && onEnroll(course.id)}>
+            {d.bookDemo}
           </button>
         </div>
       </aside>
