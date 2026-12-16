@@ -2615,10 +2615,33 @@ button {
   margin-bottom: 0.25rem;
 }
 
-.price-duration {
-  font-family: var(--font-mono);
-  font-size: 0.72rem;
+.price-head {
+  align-items: center;
+}
+
+.price-facts {
+  list-style: none;
+  margin: 0;
+  padding: 0;
+  display: grid;
+  gap: 0.35rem;
+  font-size: 0.84rem;
   color: var(--text-muted);
+}
+
+.price-facts li {
+  display: flex;
+  gap: 0.5rem;
+}
+
+.price-facts li::before {
+  content: "→";
+  color: var(--course-accent, var(--primary-bright));
+  font-weight: 700;
+}
+
+.price-facts strong {
+  color: var(--text);
 }
 
 .price-amount {
@@ -2646,6 +2669,19 @@ button {
   margin-top: -0.55rem;
   font-size: 0.8rem;
   color: var(--text-muted);
+}
+
+.price-note {
+  margin-top: 1rem;
+  text-align: center;
+  font-size: 0.8rem;
+  color: var(--text-dim);
+}
+
+.drawer-note {
+  margin: -0.2rem 0 0.8rem;
+  font-size: 0.8rem;
+  color: var(--text-dim);
 }
 
 .price-footer {

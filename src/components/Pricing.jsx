@@ -1,18 +1,28 @@
-import { PRICING } from "../data/courses";
+import { PRICING, SITE_CONFIG } from "../data/courses";
+
+const inr = (n) => `₹${n.toLocaleString("en-IN")}`;
+const hrs = (n) => `${n} ${n === 1 ? "hr" : "hrs"}`;
 
 const INCLUDED = [
-  "Live interactive classes",
+  `Live ${hrs(PRICING.classHours)} interactive classes`,
   "HD recordings of every session",
   "Doubt support on WhatsApp / Discord",
   "Code review on every project",
   "Free resume building add-on",
 ];
 
-const inr = (n) => `₹${n.toLocaleString("en-IN")}`;
+// "10 Weeks" + "3 Live Classes / Week" -> 30 class-hours. Null if either can't be read.
+function totalLiveHours(course) {
+  const weeks = parseInt(course.duration, 10);
+  const perWeek = parseInt(course.schedule, 10);
+  return weeks > 0 && perWeek > 0 ? weeks * perWeek * PRICING.classHours : null;
+}
 
 function PriceCard({ course, price, featured, onEnroll }) {
   const instalment =
     price >= PRICING.instalmentsFrom ? Math.ceil(price / PRICING.instalmentCount) : null;
+
+  const totalHours = totalLiveHours(course);
 
   return (
     <article
@@ -22,13 +32,22 @@ function PriceCard({ course, price, featured, onEnroll }) {
       {featured && <span className="price-flag">Most Popular</span>}
       <div className="price-head">
         <span className="course-badge-icon">{course.iconLabel}</span>
-        <div>
-          <h3>{course.title}</h3>
-          <p className="price-duration">
-            {course.duration} · {course.schedule}
-          </p>
-        </div>
+        <h3>{course.title}</h3>
       </div>
+
+      <ul className="price-facts">
+        <li>~{course.duration}</li>
+        <li>
+          {course.schedule} · {hrs(PRICING.classHours)} each
+        </li>
+        {totalHours && (
+          <li>
+            <span>
+              <strong>~{hrs(totalHours)}</strong> of live classes
+            </span>
+          </li>
+        )}
+      </ul>
 
       <div className="price-amount">
         <strong>{inr(price)}</strong>
@@ -87,6 +106,8 @@ export default function Pricing({ courses, onEnroll }) {
             ))}
           </div>
         )}
+
+        <p className="price-note">{SITE_CONFIG.durationNote}</p>
 
         <div className="price-footer">
           {showBundle && (

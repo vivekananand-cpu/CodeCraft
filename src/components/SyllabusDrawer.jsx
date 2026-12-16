@@ -1,4 +1,5 @@
 import { useEffect, useRef } from "react";
+import { SITE_CONFIG } from "../data/courses";
 
 export default function SyllabusDrawer({ course, onClose, onEnroll }) {
   const closeBtnRef = useRef(null);
@@ -29,7 +30,7 @@ export default function SyllabusDrawer({ course, onClose, onEnroll }) {
       >
         <div className="drawer-header">
           <div>
-            <span className="drawer-eyebrow">{course ? `${course.level} · ${course.duration}` : ""}</span>
+            <span className="drawer-eyebrow">{course ? `${course.level} · ~${course.duration}` : ""}</span>
             <h3 id="drawerTitle">{course?.title ?? "Course Syllabus"}</h3>
           </div>
           <button className="icon-btn" ref={closeBtnRef} aria-label="Close syllabus drawer" onClick={onClose}>
@@ -46,13 +47,14 @@ export default function SyllabusDrawer({ course, onClose, onEnroll }) {
               <p className="drawer-summary">{course.summary}</p>
 
               <div className="drawer-stats">
-                <span>{course.duration}</span>
+                <span>~{course.duration}</span>
                 <span>{course.schedule}</span>
                 <span>{course.projectsCount}</span>
               </div>
 
               <div>
                 <div className="drawer-section-title">WEEK-BY-WEEK SYLLABUS</div>
+                <p className="drawer-note">{SITE_CONFIG.durationNote}</p>
                 <div className="module-list">
                   {course.syllabus.map((mod) => (
                     <div className="module-item" key={mod.week + mod.title}>

@@ -29,7 +29,7 @@ function CourseCard({ course, onViewSyllabus, onEnroll }) {
       </ul>
 
       <div className="course-meta-row">
-        <span>{course.duration}</span>
+        <span>~{course.duration}</span>
         <span>{course.schedule}</span>
         <span>{course.projectsCount}</span>
       </div>

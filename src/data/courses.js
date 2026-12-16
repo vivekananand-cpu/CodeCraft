@@ -12,6 +12,8 @@ export const SITE_CONFIG = {
   // Digits only, with country code (used for wa.me links).
   whatsappNumber: "918788637472",
   location: "Online Live Worldwide (IST / Flexible Global Slots)",
+  // Shown next to course durations: lengths are a plan, not a fixed promise.
+  durationNote: "Course length is approximate. The number of weeks may vary based on how the batch progresses.",
 };
 
 export const PLAYGROUND_SNIPPETS = {
@@ -176,7 +178,7 @@ export const COURSES = [
     tagline: "Crack coding interviews by mastering the most-asked problem patterns.",
     category: "foundations",
     level: "Beginner → Interview Ready",
-    duration: "10 Weeks",
+    duration: "12 Weeks",
     schedule: "3 Live Classes / Week",
     projectsCount: "120+ Most-Asked Problems + Mock Interviews",
     accent: "#3b82f6",
@@ -202,17 +204,17 @@ export const COURSES = [
         topics: "How to read a question, think out loud, dry-run your code & judge how fast your solution is.",
       },
       {
-        week: "Weeks 3–4",
+        week: "Weeks 3–5",
         title: "Most-Asked Array & String Patterns",
         topics: "Two pointers, sliding window, prefix sums & frequency counting with hash maps.",
       },
       {
-        week: "Weeks 5–7",
+        week: "Weeks 6–8",
         title: "Searching, Sorting & Smart Tricks",
         topics: "Binary search patterns, sorting-based tricks, stacks for matching problems & simple recursion.",
       },
       {
-        week: "Weeks 8–10",
+        week: "Weeks 9–12",
         title: "Interview Sprint & Mock Rounds",
         topics: "Mixed-pattern practice, company-style question sets, timed mocks & interview communication tips.",
       },
@@ -224,7 +226,7 @@ export const COURSES = [
     tagline: "Clean syntax, automation, APIs & strong programming logic.",
     category: "foundations",
     level: "Absolute Beginner Friendly",
-    duration: "8 Weeks",
+    duration: "10 Weeks",
     schedule: "3 Live Classes / Week",
     projectsCount: "5 Hands-On Projects",
     accent: "#f59e0b",
@@ -250,17 +252,17 @@ export const COURSES = [
         topics: "Control flow, functions, strings, lists, dicts, debugging mindset.",
       },
       {
-        week: "Weeks 3–4",
+        week: "Weeks 3–5",
         title: "Pythonic Patterns & OOP",
         topics: "List/dict comprehensions, file I/O, error handling, classes & dataclasses.",
       },
       {
-        week: "Weeks 5–6",
+        week: "Weeks 6–7",
         title: "Automation & External APIs",
         topics: "Virtualenvs, pip, requests, web scraping basics, task automation scripts.",
       },
       {
-        week: "Weeks 7–8",
+        week: "Weeks 8–10",
         title: "Backend APIs with FastAPI",
         topics: "Pydantic validation, routing, SQLite CRUD, packaging & Git workflow.",
       },
@@ -272,7 +274,7 @@ export const COURSES = [
     tagline: "JavaScript, React.js & Node.js — build and deploy complete web apps end to end.",
     category: "web",
     level: "Beginner → Job Ready",
-    duration: "16 Weeks",
+    duration: "24 Weeks",
     schedule: "3 Live Classes / Week",
     projectsCount: "6 Full-Stack Projects",
     accent: "#06b6d4",
@@ -294,22 +296,22 @@ export const COURSES = [
     ],
     syllabus: [
       {
-        week: "Weeks 1–4",
+        week: "Weeks 1–6",
         title: "Modern JavaScript Foundations",
         topics: "ES6+ syntax, closures, array methods, DOM & events, Promises, async/await & Fetch API.",
       },
       {
-        week: "Weeks 5–8",
+        week: "Weeks 7–12",
         title: "React.js Frontend",
         topics: "Components, props & state, hooks, custom hooks, React Router, forms & data fetching.",
       },
       {
-        week: "Weeks 9–12",
+        week: "Weeks 13–18",
         title: "Node.js & Express Backend",
         topics: "Express routing, middleware, REST API design, MongoDB/PostgreSQL, JWT auth & validation.",
       },
       {
-        week: "Weeks 13–16",
+        week: "Weeks 19–24",
         title: "Full-Stack Integration & Deployment",
         topics: "Connecting React to your API, auth flows, Git workflow, deployment & portfolio capstone.",
       },
@@ -321,7 +323,7 @@ export const COURSES = [
     tagline: "Core Java, SQL & Hibernate ORM — the backend stack enterprises hire for.",
     category: "java",
     level: "Beginner → Intermediate",
-    duration: "10 Weeks",
+    duration: "14 Weeks",
     schedule: "3 Live Classes / Week",
     projectsCount: "4 Backend Projects",
     accent: "#ef4444",
@@ -342,22 +344,22 @@ export const COURSES = [
     ],
     syllabus: [
       {
-        week: "Weeks 1–3",
+        week: "Weeks 1–5",
         title: "Core Java & OOP",
         topics: "Syntax, control flow, methods, classes & objects, inheritance, polymorphism, interfaces.",
       },
       {
-        week: "Weeks 4–5",
+        week: "Weeks 6–8",
         title: "Collections & Clean Java",
         topics: "ArrayList, HashMap & Set, exception handling, file I/O, Java 8 lambdas & streams.",
       },
       {
-        week: "Weeks 6–7",
+        week: "Weeks 9–10",
         title: "SQL & JDBC",
         topics: "Tables, joins & queries in MySQL, connecting Java with JDBC, CRUD operations.",
       },
       {
-        week: "Weeks 8–10",
+        week: "Weeks 11–14",
         title: "Hibernate ORM & Capstone",
         topics: "Entities & annotations, one-to-many / many-to-many mappings, HQL, sessions & a capstone project.",
       },
@@ -376,11 +378,15 @@ export const FAQS = [
   },
   {
     q: "What does the Full-Stack Web Development course cover?",
-    a: "Everything you need to build complete web apps: modern JavaScript first, then React.js for the frontend and Node.js & Express for the backend APIs and databases — all in one connected 16-week path.",
+    a: "Everything you need to build complete web apps: modern JavaScript first, then React.js for the frontend and Node.js & Express for the backend APIs and databases — all in one connected path of about 24 weeks.",
   },
   {
     q: "Should I pick Full-Stack Web Development or Java Backend with Hibernate?",
     a: "Choose Full-Stack if you want to build and ship complete websites and apps. Choose Java with Hibernate if you're aiming for enterprise backend roles or campus placements where Java is the main language. Not sure? We'll help you decide on the free demo call.",
+  },
+  {
+    q: "Will every course finish in exactly the listed number of weeks?",
+    a: "The listed weeks are a close estimate. The actual length may vary based on how the batch progresses: if a topic needs more time, we take it rather than rush ahead, so nobody is left behind.",
   },
   {
     q: "What if I miss a class or get stuck on homework?",
@@ -411,4 +417,6 @@ export const PRICING = {
   // Monthly instalments offered for any course priced at or above this amount.
   instalmentsFrom: 9000,
   instalmentCount: 3,
+  // Length of one live class, in hours.
+  classHours: 1,
 };
